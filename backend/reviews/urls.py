@@ -11,7 +11,6 @@ urlpatterns = [
     path("reviews/<slug:slug>/", views.WorkspaceDetailView.as_view(), name="workspace-detail"),
     path("reviews/<slug:slug>/reset/", views.WorkspaceResetView.as_view(), name="workspace-reset"),
     path("reviews/<slug:slug>/sources/", views.SourceIngestView.as_view(), name="source-ingest"),
-    path("reviews/<slug:slug>/sources/edge-pack/", views.EdgeCasePackView.as_view(), name="edge-pack"),
     path("reviews/<slug:slug>/sources/<str:source_key>/privacy/", views.SourcePrivacyToggleView.as_view(), name="source-privacy"),
     path("reviews/<slug:slug>/duplicates/<str:dup_key>/resolve/", views.DuplicateResolveView.as_view(), name="duplicate-resolve"),
     path("reviews/<slug:slug>/findings/<str:finding_key>/dismiss/", views.FindingDismissToggleView.as_view(), name="finding-dismiss"),

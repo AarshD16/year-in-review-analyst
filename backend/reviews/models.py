@@ -5,7 +5,7 @@ class ReviewWorkspace(models.Model):
     SCOPE_CHOICES = [("individual", "Individual"), ("team", "Team")]
 
     slug = models.SlugField(max_length=64, unique=True, db_index=True)
-    fixture_key = models.CharField(max_length=64, default="individual-2025")
+    fixture_key = models.CharField(max_length=64, default="almanak-2025")
     title = models.CharField(max_length=200)
     scope = models.CharField(max_length=16, choices=SCOPE_CHOICES, default="individual")
     review_year = models.PositiveIntegerField(default=2025, db_index=True)

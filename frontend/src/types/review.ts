@@ -168,7 +168,7 @@ export interface TimelinePoint {
 
 export interface ReviewWorkspace {
   id: string;
-  fixtureKey: 'individual-2025' | 'team-2025' | 'showcase-2025' | 'blank-2025';
+  fixtureKey: 'almanak-2025' | 'studio-team-2025';
   title: string;
   scope: ReviewScope;
   reviewYear: number;

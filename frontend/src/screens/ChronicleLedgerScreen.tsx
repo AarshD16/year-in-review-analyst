@@ -14,10 +14,9 @@ interface ChronicleLedgerScreenProps {
   onDismissError: () => void;
   onNavigateFindings: () => void;
   onIngestNoteOrFile: (payload: { filename: string; content: string; isPrivate?: boolean }) => Promise<void>;
-  onLoadEdgeCasePack: () => Promise<void>;
   onResolveDuplicate: (dupId: string, resolution: 'merged_duplicate' | 'kept_distinct') => Promise<void>;
   onToggleSourcePrivacy: (sourceId: string) => Promise<void>;
-  onLoadFixture: (key: 'individual-2025' | 'team-2025' | 'blank-2025') => Promise<void>;
+  onLoadFixture: (key: 'almanak-2025' | 'studio-team-2025') => Promise<void>;
 }
 
 export const ChronicleLedgerScreen: React.FC<ChronicleLedgerScreenProps> = ({
@@ -27,7 +26,6 @@ export const ChronicleLedgerScreen: React.FC<ChronicleLedgerScreenProps> = ({
   onDismissError,
   onNavigateFindings,
   onIngestNoteOrFile,
-  onLoadEdgeCasePack,
   onResolveDuplicate,
   onToggleSourcePrivacy,
   onLoadFixture,
@@ -247,17 +245,17 @@ export const ChronicleLedgerScreen: React.FC<ChronicleLedgerScreenProps> = ({
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button
                 type="button"
-                onClick={() => onLoadFixture('individual-2025')}
+                onClick={() => onLoadFixture('almanak-2025')}
                 className="rounded-[var(--radius-field)] bg-[var(--color-secondary)] px-4 py-2.5 text-xs font-medium text-[var(--color-secondary-content)]"
               >
-                Load Individual Test A Dossier
+                Load 2025 Annual Chronicle
               </button>
               <button
                 type="button"
-                onClick={() => onLoadFixture('team-2025')}
+                onClick={() => onLoadFixture('studio-team-2025')}
                 className="rounded-[var(--radius-field)] border border-[var(--color-base-300)] bg-[var(--color-base-100)] px-4 py-2.5 text-xs font-medium text-[var(--color-base-content)]"
               >
-                Load Team Retro Test B Dossier
+                Load Product Studio Team Retro
               </button>
             </div>
           </section>
@@ -439,13 +437,6 @@ export const ChronicleLedgerScreen: React.FC<ChronicleLedgerScreenProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-[var(--radius-field)] border border-[var(--color-base-300)] px-3.5 py-2 text-xs font-medium text-[var(--color-base-content)] hover:bg-[var(--color-base-200)]"
               >
                 <FileUp className="h-3.5 w-3.5" /> Upload File
-              </button>
-              <button
-                type="button"
-                onClick={onLoadEdgeCasePack}
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-field)] border border-[var(--color-base-300)] px-3.5 py-2 text-xs font-medium text-[var(--color-accent)] hover:bg-[var(--color-base-200)]"
-              >
-                Load R1–R4 Edge-Case Pack
               </button>
             </div>
           </form>

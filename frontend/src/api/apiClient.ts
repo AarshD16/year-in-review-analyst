@@ -1,6 +1,7 @@
 import { ReviewWorkspace } from '../types/review';
+import { mockApiClient } from './mockClient';
 
-export type FixtureKey = 'individual-2025' | 'team-2025' | 'showcase-2025' | 'blank-2025';
+export type FixtureKey = 'almanak-2025' | 'studio-team-2025';
 
 export interface AuthUser {
   username: string;
@@ -12,6 +13,10 @@ export interface AuthStatusResponse {
   authenticated: boolean;
   user: AuthUser | null;
 }
+
+const FORCE_SHOWCASE_LOCAL = import.meta.env.VITE_SHOWCASE_ONLY === 'true';
+let useLocalShowcase = FORCE_SHOWCASE_LOCAL;
+let cachedLocalWs: ReviewWorkspace | null = null;
 
 function getCsrfToken(): string | null {
   if (typeof document === 'undefined') return null;
@@ -50,15 +55,43 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
     }
     throw new Error(message);
   }
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('NON_JSON_RESPONSE');
+  }
   return (await res.json()) as T;
 }
 
+async function ensureLocalWs(slug: string): Promise<ReviewWorkspace> {
+  if (cachedLocalWs && cachedLocalWs.id === slug) {
+    return cachedLocalWs;
+  }
+  const key: FixtureKey = slug === 'studio-team-2025' ? 'studio-team-2025' : 'almanak-2025';
+  cachedLocalWs = await mockApiClient.loadWorkspace(key);
+  return cachedLocalWs;
+}
+
 export const apiClient = {
+  isShowcaseLocalMode(): boolean {
+    return useLocalShowcase;
+  },
+
   async getAuthMe(): Promise<AuthStatusResponse> {
-    return apiFetch<AuthStatusResponse>('/api/auth/me/');
+    if (useLocalShowcase) {
+      return mockApiClient.getAuthMe();
+    }
+    try {
+      return await apiFetch<AuthStatusResponse>('/api/auth/me/');
+    } catch {
+      useLocalShowcase = true;
+      return mockApiClient.getAuthMe();
+    }
   },
 
   async login(username: string, password: string): Promise<AuthStatusResponse> {
+    if (useLocalShowcase) {
+      return mockApiClient.login(username, password);
+    }
     return apiFetch<AuthStatusResponse>('/api/auth/login/', {
       method: 'POST',
       body: JSON.stringify({ username, password }),
@@ -66,6 +99,9 @@ export const apiClient = {
   },
 
   async register(username: string, password: string, displayName?: string): Promise<AuthStatusResponse> {
+    if (useLocalShowcase) {
+      return mockApiClient.register(username, password, displayName);
+    }
     return apiFetch<AuthStatusResponse>('/api/auth/register/', {
       method: 'POST',
       body: JSON.stringify({ username, password, displayName }),
@@ -73,16 +109,29 @@ export const apiClient = {
   },
 
   async logout(): Promise<AuthStatusResponse> {
+    if (useLocalShowcase) {
+      return mockApiClient.logout();
+    }
     return apiFetch<AuthStatusResponse>('/api/auth/logout/', {
       method: 'POST',
     });
   },
 
-  async loadWorkspace(fixtureKey: FixtureKey = 'individual-2025'): Promise<ReviewWorkspace> {
+  async loadWorkspace(fixtureKey: FixtureKey = 'almanak-2025'): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await mockApiClient.loadWorkspace(fixtureKey);
+      cachedLocalWs = ws;
+      return ws;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${fixtureKey}/`);
   },
 
   async resetWorkspace(fixtureKey: FixtureKey): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await mockApiClient.resetWorkspace(fixtureKey);
+      cachedLocalWs = ws;
+      return ws;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${fixtureKey}/reset/`, { method: 'POST' });
   },
 
@@ -90,14 +139,15 @@ export const apiClient = {
     slug: string,
     payload: { filename: string; content: string; isPrivate?: boolean }
   ): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.ingestNoteOrFile(ws, payload);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/sources/`, {
       method: 'POST',
       body: JSON.stringify(payload),
     });
-  },
-
-  async loadEdgeCasePack(slug: string): Promise<ReviewWorkspace> {
-    return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/sources/edge-pack/`, { method: 'POST' });
   },
 
   async resolveDuplicate(
@@ -105,6 +155,11 @@ export const apiClient = {
     dupId: string,
     resolution: 'merged_duplicate' | 'kept_distinct'
   ): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.resolveDuplicate(ws, dupId, resolution);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/duplicates/${dupId}/resolve/`, {
       method: 'POST',
       body: JSON.stringify({ resolution }),
@@ -112,12 +167,22 @@ export const apiClient = {
   },
 
   async toggleSourcePrivacy(slug: string, sourceId: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.toggleSourcePrivacy(ws, sourceId);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/sources/${sourceId}/privacy/`, {
       method: 'PATCH',
     });
   },
 
   async togglePrivacyMode(slug: string, strictPrivacyRedaction: boolean): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.togglePrivacyMode(ws, strictPrivacyRedaction);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/privacy-mode/`, {
       method: 'PATCH',
       body: JSON.stringify({ strictPrivacyRedaction }),
@@ -125,6 +190,11 @@ export const apiClient = {
   },
 
   async askQuestion(slug: string, question: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.askQuestion(ws, question);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/questions/`, {
       method: 'POST',
       body: JSON.stringify({ question }),
@@ -132,6 +202,11 @@ export const apiClient = {
   },
 
   async applyLeaveRevision(slug: string, leaveDays: number, note?: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.applyLeaveRevision(ws, leaveDays, note);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/revisions/leave/`, {
       method: 'POST',
       body: JSON.stringify({ leaveDays, note }),
@@ -139,6 +214,11 @@ export const apiClient = {
   },
 
   async applyTeamClarification(slug: string, clarification: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.applyTeamClarification(ws, clarification);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/revisions/team-clarification/`, {
       method: 'POST',
       body: JSON.stringify({ clarification }),
@@ -146,6 +226,11 @@ export const apiClient = {
   },
 
   async toggleFindingDismiss(slug: string, findingId: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.toggleFindingDismiss(ws, findingId);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/findings/${findingId}/dismiss/`, {
       method: 'POST',
     });
@@ -156,6 +241,11 @@ export const apiClient = {
     actionId: string,
     patch: Partial<{ title: string; firstStep: string; owner: string; status: 'edited' | 'removed' }>
   ): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.updatePlanAction(ws, actionId, patch);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/plan/${actionId}/`, {
       method: 'PATCH',
       body: JSON.stringify(patch),
@@ -163,10 +253,20 @@ export const apiClient = {
   },
 
   async runAiReportAnalysis(slug: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.runAiReportAnalysis(ws);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/analyze/`, { method: 'POST' });
   },
 
   async runAiShareableStory(slug: string): Promise<ReviewWorkspace> {
+    if (useLocalShowcase) {
+      const ws = await ensureLocalWs(slug);
+      cachedLocalWs = await mockApiClient.runAiShareableStory(ws);
+      return cachedLocalWs;
+    }
     return apiFetch<ReviewWorkspace>(`/api/reviews/${slug}/story/generate/`, { method: 'POST' });
   },
 };

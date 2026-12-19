@@ -72,8 +72,8 @@
   },
   "docker_validation": {
     "status": "passed",
-    "image_ref": "sha256:8fc9b33bed20b8018519b6565c43f8054df9d2d80e6296d271ac0b5c3ee3ff60",
-    "tested_image_ref": "sha256:8fc9b33bed20b8018519b6565c43f8054df9d2d80e6296d271ac0b5c3ee3ff60",
+    "image_ref": "sha256:26a6ba7d9cb954666cd21fa75980278476874069666f5931c52309553b1790d5",
+    "tested_image_ref": "sha256:26a6ba7d9cb954666cd21fa75980278476874069666f5931c52309553b1790d5",
     "platform": "linux/arm64",
     "target_platform": "linux/arm64",
     "dockerfile": "Dockerfile",
@@ -100,7 +100,7 @@
     "status": "pending",
     "actor": "user",
     "decision_reference": "",
-    "tested_image_ref": "sha256:8fc9b33bed20b8018519b6565c43f8054df9d2d80e6296d271ac0b5c3ee3ff60"
+    "tested_image_ref": "sha256:26a6ba7d9cb954666cd21fa75980278476874069666f5931c52309553b1790d5"
   },
   "production_handoff": {
     "status": "ready",

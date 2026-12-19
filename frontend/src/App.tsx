@@ -11,44 +11,24 @@ type ActId = 'chronicle-ledger' | 'evidence-and-plan' | 'privacy-story-vault';
 
 const DOSSIER_OPTIONS: DossierOption[] = [
   {
-    id: 'individual-2025',
-    title: '2025 Individual Chronicle (Test A)',
-    subtitle: 'Sept 20 / Oct 10 tasks · Oct 23 journal · Nov launch',
-    scopeLabel: 'Individual',
-    year: 2025,
-    sourceCount: 4,
-    findingCount: 3,
-    badge: 'Test A',
-  },
-  {
-    id: 'team-2025',
-    title: '2025 Platform Team Retro (Test B)',
-    subtitle: 'Q3–Q4 retros vs unchanged 18.5h approval log',
-    scopeLabel: 'Team',
-    year: 2025,
-    sourceCount: 3,
-    findingCount: 1,
-    badge: 'Test B',
-  },
-  {
-    id: 'showcase-2025',
-    title: '2025 Full-Year Showcase (12 Months)',
+    id: 'almanak-2025',
+    title: '2025 Annual Chronicle',
     subtitle: '12-month cadence, 4 shipped launches, 2 private reflections',
     scopeLabel: 'Individual',
     year: 2025,
-    sourceCount: 8,
-    findingCount: 3,
-    badge: 'Showcase',
+    sourceCount: 9,
+    findingCount: 5,
+    badge: 'Full Year',
   },
   {
-    id: 'blank-2025',
-    title: 'Blank 2025 Workspace',
-    subtitle: 'Start from empty state with custom notes or files',
-    scopeLabel: 'Individual',
+    id: 'studio-team-2025',
+    title: '2025 Product Studio Retro',
+    subtitle: '12-month Q1–Q4 retros vs PR approval latency telemetry',
+    scopeLabel: 'Team',
     year: 2025,
-    sourceCount: 0,
-    findingCount: 0,
-    badge: 'Empty',
+    sourceCount: 5,
+    findingCount: 1,
+    badge: 'Team',
   },
 ];
 
@@ -78,7 +58,7 @@ export default function App() {
             window.history.replaceState(null, '', '/workspace');
           }
           setIsLoading(true);
-          const ws = await apiClient.loadWorkspace('individual-2025');
+          const ws = await apiClient.loadWorkspace('almanak-2025');
           if (!mounted) return;
           setWorkspace(ws);
           setIsLoading(false);
@@ -108,7 +88,7 @@ export default function App() {
     }
     setIsLoading(true);
     try {
-      const ws = await apiClient.loadWorkspace('individual-2025');
+      const ws = await apiClient.loadWorkspace('almanak-2025');
       setWorkspace(ws);
       setActiveAct('chronicle-ledger');
     } catch (err) {
@@ -206,14 +186,16 @@ export default function App() {
       drawerFooterSlot={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-[11px] text-[var(--color-neutral)]">
-            Connected to Django + PostgreSQL + Redis + Gemini 4 Hydrogen
+            {apiClient.isShowcaseLocalMode()
+              ? 'ALMANAK Interactive Showcase · Local Archive Engine'
+              : 'Connected to Django + PostgreSQL + Redis + Gemini 4 Hydrogen'}
           </span>
           <button
             type="button"
             onClick={handleResetFixture}
             className="rounded-[var(--radius-field)] border border-[var(--color-base-300)] px-3 py-1 font-mono text-xs text-[var(--color-base-content)] hover:bg-[var(--color-base-200)]"
           >
-            Reset Active Fixture
+            Reset Showcase Data
           </button>
         </div>
       }
@@ -229,12 +211,6 @@ export default function App() {
             onIngestNoteOrFile={async (payload) => {
               setIsLoading(true);
               const next = await apiClient.ingestNoteOrFile(workspace.id, payload);
-              setWorkspace(next);
-              setIsLoading(false);
-            }}
-            onLoadEdgeCasePack={async () => {
-              setIsLoading(true);
-              const next = await apiClient.loadEdgeCasePack(workspace.id);
               setWorkspace(next);
               setIsLoading(false);
             }}

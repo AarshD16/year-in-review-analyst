@@ -4,7 +4,7 @@ from reviews.services import ensure_seeded_workspaces
 
 
 class Command(BaseCommand):
-    help = "Idempotently seed all 4 Year-in-Review Analyst workspaces (Test A, Test B, Showcase 2025, Blank)."
+    help = "Idempotently seed ALMANAK full showcase workspaces (almanak-2025, studio-team-2025) and demo curator."
 
     def handle(self, *args, **options):
         created = ensure_seeded_workspaces()

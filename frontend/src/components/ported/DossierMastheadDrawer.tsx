@@ -5,7 +5,7 @@ import { Shield, Lock, FileText, Users, Sparkles, ArrowUpRight, LogOut } from 'l
 
 gsap.registerPlugin(useGSAP);
 
-export type DossierFixtureKey = 'individual-2025' | 'team-2025' | 'blank-2025' | string;
+export type DossierFixtureKey = 'almanak-2025' | 'studio-team-2025' | string;
 
 export interface DossierOption {
   id: DossierFixtureKey;

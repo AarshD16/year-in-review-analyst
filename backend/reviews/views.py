@@ -34,11 +34,6 @@ class SourceIngestView(APIView):
         return Response(services.ingest_note_or_file(slug, filename, content, is_private), status=status.HTTP_201_CREATED)
 
 
-class EdgeCasePackView(APIView):
-    def post(self, request, slug: str):
-        return Response(services.load_edge_case_pack(slug))
-
-
 class DuplicateResolveView(APIView):
     def post(self, request, slug: str, dup_key: str):
         resolution = str(request.data.get("resolution") or "merged_duplicate")

@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd frontend && npm install && VITE_SHOWCASE_ONLY=true npm run build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|fonts/|story-assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

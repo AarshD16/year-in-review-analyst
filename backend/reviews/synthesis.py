@@ -264,10 +264,9 @@ def synthesize_findings(
         )
 
     # Full-Year Showcase synthesis
-    if ws.fixture_key == "showcase-2025":
-        study_entries = [e for e in act if e.source.source_key == "sh-q2-study"]
-        milestone_entries = [e for e in act if (e.metrics or {}).get("milestone")]
-        private_entries = [e for e in act if e.is_private]
+    if ws.fixture_key == "almanak-2025":
+        study_entries = [e for e in act if e.source.source_key == "src-q2-study"]
+        milestone_entries = [e for e in act if (e.metrics or {}).get("milestone") and e.source.source_key == "src-shipping-log"]
         if study_entries:
             st = states_by_key.get("f-showcase-learning")
             findings.append(
@@ -275,8 +274,8 @@ def synthesize_findings(
                     "id": "f-showcase-learning",
                     "kind": "pattern",
                     "title": "Morning deep-work blocks drove peak learning energy in April–May (33 study sessions)",
-                    "observation": "q2-learning-sessions.csv and annual-focus-calendar.ics show 14 study blocks in April and 19 in May paired with protected morning focus slots.",
-                    "interpretation": "Structured morning capacity correlated with peak learning momentum before mid-year afternoon escalations.",
+                    "observation": "q2-learning-sessions.csv and 2025-focus-calendar.ics show 14 study blocks in April and 19 in May paired with protected morning focus slots.",
+                    "interpretation": "Structured morning capacity correlated with peak learning momentum before late-October evening escalations.",
                     "confidenceNote": "Verified across Q1–Q2 calendar & study CSV records.",
                     "measureLabel": "Q2 Study Blocks",
                     "measureValue": "33 sessions",
@@ -293,9 +292,9 @@ def synthesize_findings(
                     "id": "f-showcase-milestones",
                     "kind": "milestone",
                     "title": "Four major public milestones shipped across Q1–Q4 including November Launch",
-                    "observation": "Shipped API Gateway v2 (Jan), Sub-40ms Cache (Mar), Design System v1 (Aug), and November Launch (Nov 18) with zero rollbacks.",
-                    "interpretation": "Sustained delivery across all four quarters provides a strong public-safe narrative spine.",
-                    "confidenceNote": "Verified across 4 dated project logs.",
+                    "observation": "Shipped API Gateway v2 (Jan), Sub-40ms Redis Cache (Mar), Design System v1 (Aug), and November Launch (Nov 18) with zero rollbacks.",
+                    "interpretation": "Sustained delivery across all four quarters provides a verified public-safe narrative spine.",
+                    "confidenceNote": "Verified across 4 dated shipping ledger entries.",
                     "measureLabel": "Shipped Milestones",
                     "measureValue": "4 launches",
                     "citations": [_to_citation(e, i) for i, e in enumerate(milestone_entries)],
@@ -304,26 +303,12 @@ def synthesize_findings(
                     "dependsOnPrivate": False,
                 }
             )
-        if private_entries:
-            st = states_by_key.get("f-showcase-private-energy")
-            findings.append(
-                {
-                    "id": "f-showcase-private-energy",
-                    "kind": "blind_spot",
-                    "title": "Mid-year late client escalations coincided with June burnout reflection",
-                    "observation": "private-midyear-burnout.md (June 19) documents fatigue from back-to-back 5pm escalations alongside a drop to 12 tasks.",
-                    "interpretation": "Visible in your private reflection ledger and strictly excluded from shareable stories.",
-                    "confidenceNote": "Derived from private journal entries.",
-                    "measureLabel": "Private Notes",
-                    "measureValue": f"{len(private_entries)} private",
-                    "citations": [_to_citation(e, i) for i, e in enumerate(private_entries)],
-                    "status": st.status if st else "active",
-                    "isPrivate": True,
-                    "dependsOnPrivate": True,
-                }
-            )
 
-    known_prefixes = ("ent-sep-", "ent-oct-", "ent-nov-", "ent-user-", "ent-retro-", "ent-log-", "sh-ent-")
+    known_prefixes = (
+        "ent-jan-", "ent-feb-", "ent-mar-", "ent-apr-", "ent-may-", "ent-jun-",
+        "ent-jul-", "ent-aug-", "ent-sep-", "ent-oct-", "ent-nov-", "ent-dec-",
+        "ent-user-", "ent-retro-", "ent-log-", "ent-team-", "ent-q2-", "ent-undated-",
+    )
     custom_dated = [e for e in act if e.date is not None and not e.entry_key.startswith(known_prefixes)]
     if custom_dated:
         st = states_by_key.get("f-custom-records")
@@ -490,15 +475,16 @@ def build_shareable_story(
 
     oct_journal_priv = any(e.entry_key == "ent-oct-journal" and e.is_private for e in entries)
     leave_entry_priv = any(e.entry_key == "ent-user-leave" and e.is_private for e in entries)
+    comp_priv = any(e.entry_key == "ent-oct-comp" and e.is_private for e in entries)
+    team_priv = any(e.entry_key == "ent-team-private" and e.is_private for e in entries)
 
     by_id = {f["id"]: f for f in findings}
     oct_drop = by_id.get("f-oct-drop")
     oct_energy = by_id.get("f-oct-energy")
     nov_launch = by_id.get("f-nov-launch")
     team_conflict = by_id.get("f-team-conflict")
-    sh_learn = by_id.get("f-showcase-learning")
     sh_miles = by_id.get("f-showcase-milestones")
-    sh_priv = by_id.get("f-showcase-private-energy")
+    sh_learn = by_id.get("f-showcase-learning")
 
     hide_leave = leave_entry_priv or bool(oct_drop and oct_drop["isPrivate"])
     hide_exhaustion = oct_journal_priv or bool(oct_energy and oct_energy["isPrivate"])
@@ -508,6 +494,20 @@ def build_shareable_story(
             {
                 "label": "October 23 journal & exhaustion reflection",
                 "reason": "Marked private — excluded from shareable story and indirect disclosures.",
+            }
+        )
+    if comp_priv:
+        redacted_items.append(
+            {
+                "label": "Private compensation & role-scope reflection",
+                "reason": "Marked private — strictly omitted from shareable recipient copy.",
+            }
+        )
+    if team_priv:
+        redacted_items.append(
+            {
+                "label": "Internal incident postmortem & escalation notes",
+                "reason": "Marked private — strictly omitted from external studio summary.",
             }
         )
     if hide_leave:
@@ -629,14 +629,6 @@ def build_shareable_story(
             }
         )
 
-    if sh_priv:
-        redacted_items.append(
-            {
-                "label": "Private mid-year burnout & compensation reflections",
-                "reason": "Marked private — strictly omitted from shareable edition.",
-            }
-        )
-
     public_actions = [
         a
         for a in plan_actions
@@ -676,7 +668,7 @@ def build_shareable_story(
     )
 
     return {
-        "title": f"{ws.review_year} Year-in-Review — Shareable Edition",
+        "title": f"{ws.review_year} ALMANAK — Shareable Edition",
         "subtitle": (
             f"{len(redacted_items)} private source/derived item(s) strictly omitted from recipient copy."
             if redacted_items

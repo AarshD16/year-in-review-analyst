@@ -16,6 +16,10 @@
   - Google Generative Language Interactions API integration (`gemini-4-hydrogen`) with strict pre-prompt privacy filtering and deterministic fallback.
 - **Container Stack**: Multi-stage `Dockerfile` + `deploy/compose.yaml` & `deploy/compose.production.yaml`.
 
+## Quick Start (Vercel via GitHub)
+
+`vercel.json` is preconfigured at the repository root (`VITE_SHOWCASE_ONLY=true` + SPA rewrites). Import `https://github.com/AarshD16/year-in-review-analyst` into Vercel and click **Deploy** with default settings. Sign in with `curator` / `almanak2025`.
+
 ## Quick Start (Docker Compose)
 
 1. Configure local environment variables in a gitignored `.env` file (see `docs/DEPLOYMENT.md` for required keys: `DJANGO_SECRET_KEY`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `GEMINI_API_KEY`, `GEMINI_MODEL`).

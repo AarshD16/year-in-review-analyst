@@ -18,7 +18,7 @@ from reviews.models import (
     ReviewWorkspace,
     RevisionEvent,
 )
-from reviews.seed_data import EDGE_CASE_PACK, SEEDS
+from reviews.seed_data import SEEDS
 from reviews.selectors import serialize_workspace_uncached
 from reviews.synthesis import answer_question, build_coverage, build_plan_actions, build_shareable_story, synthesize_findings
 
@@ -44,12 +44,27 @@ def _seed_single_workspace(seed: dict[str, Any], reset_existing: bool = False) -
         review_year=seed["review_year"],
         active_topic=seed["active_topic"],
         active_period=seed["active_period"],
+        ai_report_summary=seed.get("ai_report_summary", ""),
+        ai_provider_meta={"provider": "almanak-synthesis", "model": "gemini-4-hydrogen", "live": False},
         last_thought_steps=[
             f"Indexed {len(seed['sources'])} source(s) for {seed['review_year']}",
             "Synthesized citation-backed findings",
             "Compiled privacy-safe shareable story boundary",
         ],
     )
+
+    starter_q = seed.get("starter_question")
+    if starter_q:
+        QuestionTurn.objects.create(
+            workspace=ws,
+            question=starter_q["question"],
+            carried_topic=starter_q["carried_topic"],
+            carried_period=starter_q["carried_period"],
+            answer=starter_q["answer"],
+            citations=[],
+            is_revised=False,
+            created_at_label="09:15 AM",
+        )
 
     src_map: dict[str, EvidenceSource] = {}
     for s in seed["sources"]:
@@ -117,6 +132,10 @@ def ensure_demo_user() -> None:
 @transaction.atomic
 def ensure_seeded_workspaces() -> int:
     ensure_demo_user()
+    # Remove legacy test workspaces so only full showcase data remains
+    ReviewWorkspace.objects.filter(
+        slug__in=["individual-2025", "team-2025", "showcase-2025", "blank-2025"]
+    ).delete()
     created = 0
     for seed in SEEDS.values():
         if _seed_single_workspace(seed, reset_existing=False):
@@ -126,7 +145,7 @@ def ensure_seeded_workspaces() -> int:
 
 @transaction.atomic
 def reset_workspace(slug: str) -> dict[str, Any]:
-    seed = SEEDS.get(slug) or SEEDS["individual-2025"]
+    seed = SEEDS.get(slug) or SEEDS["almanak-2025"]
     with workspace_lock(slug):
         _seed_single_workspace(seed, reset_existing=True)
         ws = ReviewWorkspace.objects.get(slug=seed["slug"])
@@ -189,62 +208,6 @@ def ingest_note_or_file(slug: str, filename: str, content: str, is_private: bool
             ]
             ws.save(update_fields=["revision_version", "last_thought_steps", "updated_at"])
 
-        invalidate_workspace_cache(slug)
-        return serialize_workspace_uncached(ws)
-
-
-@transaction.atomic
-def load_edge_case_pack(slug: str) -> dict[str, Any]:
-    with workspace_lock(slug):
-        ws = ReviewWorkspace.objects.select_for_update().get(slug=slug)
-        src_map = {s.source_key: s for s in ws.sources.all()}
-        for s in EDGE_CASE_PACK["sources"]:
-            if s["source_key"] not in src_map:
-                src_map[s["source_key"]] = EvidenceSource.objects.create(
-                    workspace=ws,
-                    source_key=s["source_key"],
-                    filename=s["filename"],
-                    kind=s["kind"],
-                    status=s["status"],
-                    status_note=s.get("status_note", ""),
-                    is_private=s.get("is_private", False),
-                )
-
-        existing_entries = set(ws.entries.values_list("entry_key", flat=True))
-        for e in EDGE_CASE_PACK["entries"]:
-            if e["entry_key"] not in existing_entries:
-                RecordEntry.objects.create(
-                    workspace=ws,
-                    source=src_map[e["source_key"]],
-                    entry_key=e["entry_key"],
-                    date=e.get("date"),
-                    year=e.get("year"),
-                    month_index=e.get("month_index"),
-                    summary=e["summary"],
-                    raw_excerpt=e["raw_excerpt"],
-                    locator=e["locator"],
-                    duplicate_group_id=e.get("duplicate_group_id", ""),
-                    metrics=e.get("metrics", {}),
-                )
-
-        existing_dups = set(ws.duplicates.values_list("dup_key", flat=True))
-        for d in EDGE_CASE_PACK["duplicates"]:
-            if d["dup_key"] not in existing_dups:
-                DuplicateCandidate.objects.create(
-                    workspace=ws,
-                    dup_key=d["dup_key"],
-                    entry_key_a=d["entry_key_a"],
-                    entry_key_b=d["entry_key_b"],
-                    title=d["title"],
-                    similarity_reason=d["similarity_reason"],
-                    resolution=d["resolution"],
-                )
-
-        ws.last_thought_steps = [
-            "Loaded R1–R4 Edge-Case Pack (duplicate Apr–Jun notes, corrupt file, undated reflection)",
-            "Isolated unreadable file and flagged possible duplicate for resolution",
-        ]
-        ws.save(update_fields=["last_thought_steps", "updated_at"])
         invalidate_workspace_cache(slug)
         return serialize_workspace_uncached(ws)
 

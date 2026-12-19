@@ -1,5 +1,4 @@
 import { ReviewWorkspace } from '../types/review';
-import { EDGE_CASE_PACK } from '../data/fixtures';
 import {
   answerQuestionInWorkspace,
   applyOctoberLeaveRevision,
@@ -7,20 +6,85 @@ import {
   getSeedByKey,
   recomputeWorkspace,
 } from '../engine/reviewEngine';
+import type { AuthStatusResponse, AuthUser } from './apiClient';
 
-const STORAGE_KEY = 'yira_workspace_v1';
+const STORAGE_KEY = 'almanak_showcase_v2';
+const AUTH_STORAGE_KEY = 'almanak_showcase_auth_v1';
 
-export type FixtureKey = 'individual-2025' | 'team-2025' | 'blank-2025';
+export type FixtureKey = 'almanak-2025' | 'studio-team-2025';
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export const mockApiClient = {
-  async loadWorkspace(fixtureKey: FixtureKey = 'individual-2025'): Promise<ReviewWorkspace> {
-    await wait(120);
+  async getAuthMe(): Promise<AuthStatusResponse> {
     if (typeof window !== 'undefined') {
-      const raw = window.localStorage.getItem(`${STORAGE_KEY}:${fixtureKey}`);
+      const raw = window.sessionStorage.getItem(AUTH_STORAGE_KEY);
+      if (raw) {
+        try {
+          const user = JSON.parse(raw) as AuthUser;
+          return { authenticated: true, user };
+        } catch {
+          // ignore malformed session
+        }
+      }
+    }
+    return { authenticated: false, user: null };
+  },
+
+  async login(username: string, password: string): Promise<AuthStatusResponse> {
+    await wait(120);
+    const trimmed = username.trim();
+    if (!trimmed || !password) {
+      throw new Error('Username and password are required.');
+    }
+    if (trimmed === 'curator' && password === 'almanak2025') {
+      const user: AuthUser = {
+        username: 'curator',
+        displayName: 'Archival Curator',
+        email: 'curator@almanak.local',
+      };
+      if (typeof window !== 'undefined') {
+        window.sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+      }
+      return { authenticated: true, user };
+    }
+    throw new Error('Invalid username or password. Use curator / almanak2025 or create an account.');
+  },
+
+  async register(username: string, password: string, displayName?: string): Promise<AuthStatusResponse> {
+    await wait(120);
+    const trimmed = username.trim();
+    if (!/^[a-zA-Z0-9._-]{3,40}$/.test(trimmed)) {
+      throw new Error('Username must be 3–40 characters (letters, numbers, ., _, -).');
+    }
+    if (password.length < 6) {
+      throw new Error('Password must be at least 6 characters.');
+    }
+    const user: AuthUser = {
+      username: trimmed,
+      displayName: displayName?.trim() || trimmed,
+      email: '',
+    };
+    if (typeof window !== 'undefined') {
+      window.sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+    }
+    return { authenticated: true, user };
+  },
+
+  async logout(): Promise<AuthStatusResponse> {
+    if (typeof window !== 'undefined') {
+      window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+    return { authenticated: false, user: null };
+  },
+
+  async loadWorkspace(fixtureKey: FixtureKey = 'almanak-2025'): Promise<ReviewWorkspace> {
+    await wait(80);
+    const safeKey: FixtureKey = fixtureKey === 'studio-team-2025' ? 'studio-team-2025' : 'almanak-2025';
+    if (typeof window !== 'undefined') {
+      const raw = window.localStorage.getItem(`${STORAGE_KEY}:${safeKey}`);
       if (raw) {
         try {
           return JSON.parse(raw) as ReviewWorkspace;
@@ -29,7 +93,7 @@ export const mockApiClient = {
         }
       }
     }
-    const ws = createWorkspaceFromSeed(getSeedByKey(fixtureKey));
+    const ws = createWorkspaceFromSeed(getSeedByKey(safeKey));
     this.saveWorkspace(ws);
     return ws;
   },
@@ -41,8 +105,9 @@ export const mockApiClient = {
   },
 
   async resetWorkspace(fixtureKey: FixtureKey): Promise<ReviewWorkspace> {
-    await wait(150);
-    const ws = createWorkspaceFromSeed(getSeedByKey(fixtureKey));
+    await wait(100);
+    const safeKey: FixtureKey = fixtureKey === 'studio-team-2025' ? 'studio-team-2025' : 'almanak-2025';
+    const ws = createWorkspaceFromSeed(getSeedByKey(safeKey));
     this.saveWorkspace(ws);
     return ws;
   },
@@ -51,7 +116,7 @@ export const mockApiClient = {
     ws: ReviewWorkspace,
     payload: { filename: string; content: string; isPrivate?: boolean }
   ): Promise<ReviewWorkspace> {
-    await wait(240);
+    await wait(160);
     const isCorrupt =
       payload.filename.toLowerCase().endsWith('.corrupt') ||
       payload.content.includes('\u0000') ||
@@ -122,35 +187,12 @@ export const mockApiClient = {
     return next;
   },
 
-  async loadEdgeCasePack(ws: ReviewWorkspace): Promise<ReviewWorkspace> {
-    await wait(220);
-    const existingIds = new Set(ws.sources.map((s) => s.id));
-    const newSources = EDGE_CASE_PACK.sources.filter((s) => !existingIds.has(s.id));
-    const newEntries = EDGE_CASE_PACK.entries.filter((e) => !ws.entries.some((x) => x.id === e.id));
-    const newDups = EDGE_CASE_PACK.duplicates.filter((d) => !ws.duplicates.some((x) => x.id === d.id));
-
-    const next = recomputeWorkspace(
-      {
-        ...ws,
-        sources: [...ws.sources, ...newSources],
-        entries: [...ws.entries, ...newEntries],
-        duplicates: [...ws.duplicates, ...newDups],
-      },
-      [
-        'Loaded R1–R4 Edge-Case Pack (duplicate Apr–Jun notes, corrupt file, undated reflection)',
-        'Isolated unreadable file and flagged possible duplicate for resolution',
-      ]
-    );
-    this.saveWorkspace(next);
-    return next;
-  },
-
   async resolveDuplicate(
     ws: ReviewWorkspace,
     dupId: string,
     resolution: 'merged_duplicate' | 'kept_distinct'
   ): Promise<ReviewWorkspace> {
-    await wait(120);
+    await wait(100);
     const next = recomputeWorkspace(
       {
         ...ws,
@@ -163,7 +205,7 @@ export const mockApiClient = {
   },
 
   async toggleSourcePrivacy(ws: ReviewWorkspace, sourceId: string): Promise<ReviewWorkspace> {
-    await wait(100);
+    await wait(90);
     const target = ws.sources.find((s) => s.id === sourceId);
     if (!target) return ws;
     const nextPrivate = !target.isPrivate;
@@ -184,22 +226,32 @@ export const mockApiClient = {
     return next;
   },
 
+  async togglePrivacyMode(ws: ReviewWorkspace, strictPrivacyRedaction: boolean): Promise<ReviewWorkspace> {
+    await wait(80);
+    const next = recomputeWorkspace({
+      ...ws,
+      strictPrivacyRedaction,
+    });
+    this.saveWorkspace(next);
+    return next;
+  },
+
   async askQuestion(ws: ReviewWorkspace, question: string): Promise<ReviewWorkspace> {
-    await wait(200);
+    await wait(140);
     const next = answerQuestionInWorkspace(ws, question);
     this.saveWorkspace(next);
     return next;
   },
 
   async applyLeaveRevision(ws: ReviewWorkspace, leaveDays: number, note?: string): Promise<ReviewWorkspace> {
-    await wait(200);
+    await wait(140);
     const next = applyOctoberLeaveRevision(ws, leaveDays, note);
     this.saveWorkspace(next);
     return next;
   },
 
   async applyTeamClarification(ws: ReviewWorkspace, clarification: string): Promise<ReviewWorkspace> {
-    await wait(200);
+    await wait(140);
     const next = recomputeWorkspace(
       {
         ...ws,
@@ -226,7 +278,7 @@ export const mockApiClient = {
   },
 
   async toggleFindingDismiss(ws: ReviewWorkspace, findingId: string): Promise<ReviewWorkspace> {
-    await wait(120);
+    await wait(90);
     const next = recomputeWorkspace(
       {
         ...ws,
@@ -246,7 +298,7 @@ export const mockApiClient = {
     actionId: string,
     patch: Partial<{ title: string; firstStep: string; owner: string; status: 'edited' | 'removed' }>
   ): Promise<ReviewWorkspace> {
-    await wait(100);
+    await wait(90);
     const next = recomputeWorkspace(
       {
         ...ws,
@@ -256,6 +308,31 @@ export const mockApiClient = {
       },
       [`Updated Next-Year Plan action ${actionId}`]
     );
+    this.saveWorkspace(next);
+    return next;
+  },
+
+  async runAiReportAnalysis(ws: ReviewWorkspace): Promise<ReviewWorkspace> {
+    await wait(180);
+    const summary =
+      ws.scope === 'team'
+        ? `Synthesized ${ws.coverage.coveredMonths.length}/12 months of studio engineering telemetry: contributors praised review clarity${ws.teamClarificationNote ? ` ("${ws.teamClarificationNote}")` : ''}, while mean PR approval wait stayed steady at 18.4h–18.6h.`
+        : `Synthesized ${ws.coverage.coveredMonths.length}/12 months of 2025 delivery: 4 production launches shipped cleanly, Q2 deep-work blocks peaked at 33 study sessions, and ${ws.octoberLeaveDays > 0 ? `October pace held at 1.0/working day across ${20 - ws.octoberLeaveDays} active days` : 'autumn output reflected 20 -> 10 raw completions'}.`;
+    const next: ReviewWorkspace = {
+      ...ws,
+      aiReportSummary: summary,
+      aiProviderMeta: { provider: 'almanak-synthesis', model: 'gemini-4-hydrogen', live: false },
+    };
+    this.saveWorkspace(next);
+    return next;
+  },
+
+  async runAiShareableStory(ws: ReviewWorkspace): Promise<ReviewWorkspace> {
+    await wait(180);
+    const next = recomputeWorkspace(ws, [
+      'Refreshed Shareable Story strictly from public-safe citations',
+      `Omitted ${ws.story.redactedItems.length} private source/derived item(s)`,
+    ]);
     this.saveWorkspace(next);
     return next;
   },

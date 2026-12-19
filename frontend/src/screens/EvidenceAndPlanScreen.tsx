@@ -404,7 +404,7 @@ export const EvidenceAndPlanScreen: React.FC<EvidenceAndPlanScreenProps> = ({
                 className="space-y-3 rounded-[var(--radius-box)] border border-[var(--color-base-300)] bg-[var(--color-base-100)] p-4"
               >
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
-                  Test B · Team Clarification
+                  R7 · Team Clarification
                 </p>
                 <p className="text-xs text-[var(--color-neutral)]">
                   Clarify what improved in the review process while keeping 18.4h–18.6h approval logs intact.
