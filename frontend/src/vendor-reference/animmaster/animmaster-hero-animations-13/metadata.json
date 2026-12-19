@@ -1,0 +1,134 @@
+{
+  "framework": "vanilla-js",
+  "technologies": [],
+  "compatibility": "port-required",
+  "dependencies": [],
+  "animated": true,
+  "assets": [
+    "assets/img/favicon.ico",
+    "assets/img/logo.svg",
+    "assets/img/notification.svg",
+    "assets/img/preloader/preloader-1-1200.webp",
+    "assets/img/preloader/preloader-1-600.webp",
+    "assets/img/preloader/preloader-1.webp",
+    "assets/img/preloader/preloader-2-1200.webp",
+    "assets/img/preloader/preloader-2-600.webp",
+    "assets/img/preloader/preloader-2.webp",
+    "assets/img/preloader/preloader-3-1200.webp",
+    "assets/img/preloader/preloader-3-600.webp",
+    "assets/img/preloader/preloader-3.webp",
+    "assets/img/preloader/preloader-4-1200.webp",
+    "assets/img/preloader/preloader-4-600.webp",
+    "assets/img/preloader/preloader-4.webp",
+    "assets/img/preloader/preloader-5-1200.webp",
+    "assets/img/preloader/preloader-5-600.webp",
+    "assets/img/preloader/preloader-5.webp",
+    "assets/img/preloader/preloader-6-1200.webp",
+    "assets/img/preloader/preloader-6-600.webp",
+    "assets/img/preloader/preloader-6.webp"
+  ],
+  "implementation": {
+    "entry_file": "source/index.html",
+    "requires_porting": true
+  },
+  "source": {
+    "library": "animmaster",
+    "url": null,
+    "source_url_confidence": "not-found"
+  },
+  "usage": {
+    "intensity": "medium",
+    "performance_cost": "low",
+    "recommended_for": [
+      "navigation",
+      "section transitions",
+      "text effects"
+    ],
+    "avoid_for": [
+      "distracting continuous motion around dense data"
+    ]
+  },
+  "id": "animmaster-hero-animations-13",
+  "name": "MonochromeFilmstripReveal",
+  "library": "animmaster",
+  "category": "hero-animations",
+  "approved": true,
+  "source_status": "local-exact-source",
+  "source_layout": "reference-tree",
+  "license": null,
+  "license_note": null,
+  "import_origin": {
+    "directory": "Design_components",
+    "catalog_id": "animaster.hero-animations-13",
+    "path": "animaster-lib/Hero Animations/13",
+    "component": "0/Samurai-main"
+  },
+  "description": "Horizontal monochrome image strips assemble into a cinematic hero.",
+  "effect_tags": [
+    "entrance sequence"
+  ],
+  "visual_style": [
+    "experimental",
+    "digital"
+  ],
+  "interaction_type": [
+    "entrance sequence"
+  ],
+  "motion_type": [],
+  "performance_cost": "medium",
+  "recommended_density": null,
+  "suitable_regions": [
+    "backgrounds",
+    "hero",
+    "text-effects"
+  ],
+  "selection_considerations": [
+    "Adapt timing and reduced-motion behavior to the content and task."
+  ],
+  "catalog_origin_id": "animaster.hero-animations-13",
+  "semantic_review": "reviewed",
+  "theme": {
+    "must_follow_daisyui_theme": true,
+    "adaptation_prompt": "adaptation-prompt.md"
+  },
+  "visual_role": [
+    "visual-signature"
+  ],
+  "source_hashes": {
+    "assets/img/favicon.ico": "7f9d7375203999be9e4a35417450bad731454510a8bee7e002ac367dd1db3c97",
+    "assets/img/logo.svg": "873e394eede5c2788fdca9fe2d130107861e2babd76cddec860c777818036939",
+    "assets/img/notification.svg": "8b9e4517d51b45db812b24af1d081c1c2b3e557e10b57a43d3a422d59debe110",
+    "assets/img/preloader/preloader-1-1200.webp": "8ca880ce9e1008fa65fcd2047d660f0dcaa9ab48dc94d9d80344f1189b4d9610",
+    "assets/img/preloader/preloader-1-600.webp": "8ce69df403040e27cefb07e104a5bd0bd169596e9d9e07abf952613274ce2a06",
+    "assets/img/preloader/preloader-1.webp": "9816b9f1ed64afedf66fcc49b8d6822d0ef6ffd82ed8403b6d34c21610ffd55a",
+    "assets/img/preloader/preloader-2-1200.webp": "7d8d1ac9459216887d1f0308f99009566a69badf3e2320dbfe84fb125b7a0b51",
+    "assets/img/preloader/preloader-2-600.webp": "559744a744cfa0e83f3a8ab08a86d38deba413899724d05a64eedb505991fa11",
+    "assets/img/preloader/preloader-2.webp": "62cde8f405f369d8fd233de1bd1de0c29f84bc62e64af0033ede436ce9c2f709",
+    "assets/img/preloader/preloader-3-1200.webp": "24b966e8d8c856993b00ce23acb66c1caa84ee53aad129d257caa8543549e7ad",
+    "assets/img/preloader/preloader-3-600.webp": "fcbadfd7cc3ec9565f393da43cc24621767dc89bb81e1fe061135ab9aaa4c17a",
+    "assets/img/preloader/preloader-3.webp": "b69cff6c6c83dab2a3805efec4ae9bdf00a39aa521b4d77948b8be79c680b1ae",
+    "assets/img/preloader/preloader-4-1200.webp": "97b21c344f6b15b211f4153f5d569c54a2febf830904ca9d04e6c32ed5c9d91f",
+    "assets/img/preloader/preloader-4-600.webp": "4ad2a60e3b46244c6a32c8803a782028183c25abea4f2bc05ec2eca7c746e85d",
+    "assets/img/preloader/preloader-4.webp": "eba4c60ca1a922cf932813e5206f3173fa262a24249837c85ad70e512760c8ab",
+    "assets/img/preloader/preloader-5-1200.webp": "f90e32d91835f074d2f059b7e2aed028023f949ae86524c87f2072d469091193",
+    "assets/img/preloader/preloader-5-600.webp": "9288bc55e5720f31156ba5bb45f54ce7458bf52a8b079cd7b27f45f98de51237",
+    "assets/img/preloader/preloader-5.webp": "499725481ec513a257f5a83cb82ba8605c26a109171678d37c741e6a20d0bc7e",
+    "assets/img/preloader/preloader-6-1200.webp": "7b32e29c9ec9d50a72bdc784ff0d8df9bc218828dc40afc988251168bd4afb2c",
+    "assets/img/preloader/preloader-6-600.webp": "6d2a4ed226ad76b5ff4f000bde3074b443f01e9d581254889dc7c157ae97276e",
+    "assets/img/preloader/preloader-6.webp": "be79c18e1e239e051535a64ba2b877314ed7c5bd28893b90eaee4313a58c448c",
+    "css/dev/index.css": "969b0b8a5122811d025edee1234bd0a5c4c676a5a30bebc97dd28bc360214e5d",
+    "css/index.min.css": "7caa870d10a2b178353b59b61688721413ea43e97632f5b8364c3f599f2df6e6",
+    "index.html": "1071c992db1d860906dc3d831f73f463a5e01139bc808d9fed4f163a62f57cda",
+    "js/dev/index.js": "93f2c704cfceac12519ea01e69548bdab34e3ec1adaa5d17abb1dd5c8f414634",
+    "js/index.min.js": "919a321f2e55c7d6f00e682f5ae4f78a82e8b0c4f6242d2c09ad8a9fd7efe501"
+  },
+  "reference_previews": [
+    {
+      "path": "design-system/components/reference-previews/animaster.hero-animations-13.jpg",
+      "origin": "user-supplied-catalog",
+      "kind": "reference-image",
+      "sha256": "8b2d86352b53a6183ac23c67e03aa4d713dc1c7951a41aa3f277a9097368f418",
+      "qa_evidence": false
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "creative_direction": {
+    "product_connection": "Year-in-Review Analyst turns scattered annual records into verifiable findings, live-propagating revisions, and privacy-redacted stories; the Swiss Archival Ledger visual system makes evidence provenance tactile (stepped file folders, citation slips, redaction-bar declassification, and polygon privacy shutters).",
+    "signature_candidates": [
+      {
+        "component_id": "animmaster-text-animations-15",
+        "creative_use": "Horizontal solid redaction-bar sweep uncovering the annual thesis H1 on Warm Parchment.",
+        "source_findings": "Uses SplitText line wrappers + GSAP power4.inOut scaleX bar sweep with clean revert on unmount.",
+        "adaptation_plan": "Port to React + TypeScript using explicit line spans (no paid SplitText) and prefers-reduced-motion instant display.",
+        "inspected_source_files": [
+          "design-system/component-libraries/animmaster/text-animations/text-animations-15/source/src/components/Copy.jsx"
+        ],
+        "decision": "selected",
+        "region_id": "r-hero-chronicle"
+      },
+      {
+        "component_id": "animmaster-hover-effects-20",
+        "creative_use": "Stepped physical beveled file-folder archive that lifts on hover/focus and fans cited evidence slips.",
+        "source_findings": "Uses CSS clip-path beveled index tabs and GSAP back.out(1.7) y-lift with sibling dimming.",
+        "adaptation_plan": "Port to TypeScript with keyboard focus/Enter support, Option 1 Parchment/Sand/Olive Moss palette, and mobile stacked expansion.",
+        "inspected_source_files": [
+          "design-system/component-libraries/animmaster/design-components/animmaster-hover-effects-20/source/script.js",
+          "design-system/component-libraries/animmaster/design-components/animmaster-hover-effects-20/source/style.css"
+        ],
+        "decision": "selected",
+        "region_id": "r-source-folders"
+      },
+      {
+        "component_id": "animmaster-navigation-menus-20",
+        "creative_use": "Push-down editorial Dossier Switcher drawer exposing Individual Test A, Team Test B, and Blank datasets.",
+        "source_findings": "Uses paused GSAP expo.inOut timeline pushing the main viewport smoothly while animating SVG close stroke.",
+        "adaptation_plan": "Port inside useGSAP() with Option 1 Warm Parchment #E6DAD1 drawer surface and reduced-motion instant toggle.",
+        "inspected_source_files": [
+          "design-system/component-libraries/animmaster/navigation-menus/navigation-menus-20/source/script.js"
+        ],
+        "decision": "selected",
+        "region_id": "r-masthead-nav"
+      },
+      {
+        "component_id": "animmaster-hero-animations-13",
+        "creative_use": "Horizontal Warm Charcoal/Sand polygon shutter sweep redacting private story blocks in the Privacy Vault.",
+        "source_findings": "Uses GSAP power4.inOut staggered clip-path polygon wipes.",
+        "adaptation_plan": "Port to PrivacyRedactionVaultStage.tsx fused with dual-rate character dissolve and instant reduced-motion fallback.",
+        "inspected_source_files": [
+          "design-system/component-libraries/animmaster/design-components/animmaster-hero-animations-13/source/js/dev/index.js"
+        ],
+        "decision": "selected",
+        "region_id": "r-vault-shutter-hero"
+      },
+      {
+        "component_id": "animmaster-sliders-23",
+        "creative_use": "Circular 12-month orbital photo wheel that uncoils into an inspection arc.",
+        "source_findings": "Uses GSAP circular placement + SplitText label reveal on a fixed full-bleed stage.",
+        "adaptation_plan": "Evaluated for chronological chart filtering but replaced by linear Bklit composed timeline + blooming Revision Pill.",
+        "inspected_source_files": [
+          "design-system/component-libraries/animmaster/design-components/animmaster-sliders-23/source/script.js"
+        ],
+        "decision": "rejected",
+        "rejection_reason": "Circular photo-ring rotation makes side-by-side Sept-vs-Oct task and working-day rate comparisons harder to scan.",
+        "comparison": {
+          "visual_suitability": "low",
+          "design_value": "medium",
+          "implementation_effort": "high",
+          "performance": "medium",
+          "usability": "low",
+          "alternative_surface_or_mitigation": "Use bklit-composed-chart + animmaster-navigation-menus-02 corner Revision Pill instead."
+        }
+      }
+    ],
+    "animmaster_exception": null,
+    "fusion_recipes": [
+      {
+        "region_id": "r-masthead-nav",
+        "component_ids": [
+          "animmaster-navigation-menus-20",
+          "rb-pill-nav",
+          "uiverse-dull-dolphin-3"
+        ],
+        "synthesis": "Combines push-down dossier drawer, 3-act chapter pill rail, and mechanical SVG stroke-trace privacy toggle under one masthead."
+      },
+      {
+        "region_id": "r-hero-chronicle",
+        "component_ids": [
+          "animmaster-text-animations-15",
+          "rb-text-type"
+        ],
+        "synthesis": "Pairs redaction-bar H1 declassification with a live Slate Indigo verification prompt ticker and sole above-fold Verdigris Teal CTA."
+      },
+      {
+        "region_id": "r-evidence-timeline",
+        "component_ids": [
+          "bklit-composed-chart",
+          "animmaster-navigation-menus-02",
+          "bklit-profit-loss-line",
+          "rb-counter"
+        ],
+        "synthesis": "Unifies multi-layer evidence bars/rates with a blooming corner Revision Card and rolling numeric rate counter."
+      },
+      {
+        "region_id": "r-vault-shutter-hero",
+        "component_ids": [
+          "animmaster-hero-animations-13",
+          "animmaster-text-animations-07"
+        ],
+        "synthesis": "Synchronizes horizontal polygon shutter wipes with dual-rate character dissolve to redact private lines while keeping public milestones sharp."
+      }
+    ],
+    "motion_storyboard": [
+      {
+        "region_id": "r-masthead-nav",
+        "purpose": "Switch dossiers and toggle Private/Share-Safe mode without losing context.",
+        "trigger": "Click Dossiers button or Privacy switch.",
+        "choreography": "Drawer pushes stage down via expo.inOut while SVG stroke-trace switch slides.",
+        "timing": "0.55s expo.inOut",
+        "feedback": "Keyboard Escape/Tab + aria-expanded state.",
+        "mobile": "70vh drawer with full-width pill rail.",
+        "reduced_motion": "Instant 100ms state swap without slide.",
+        "cleanup": "gsap.context().revert() on unmount.",
+        "performance": "GPU transform only; <1ms frame budget.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-masthead-nav.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/chronicle-ledger-desktop.png"
+        ]
+      },
+      {
+        "region_id": "r-hero-chronicle",
+        "purpose": "Declassify the annual thesis H1 above the fold.",
+        "trigger": "Initial mount on /.",
+        "choreography": "Olive Moss/Espresso bars sweep scaleX 0->1->0 across H1 lines, followed by live prompt ticker.",
+        "timing": "0.65s power4.inOut, 0.12s stagger",
+        "feedback": "Immediate readable CTA on completion.",
+        "mobile": "2-line wrap with proportional bar width.",
+        "reduced_motion": "Instant opacity:1 render at 0ms.",
+        "cleanup": "useGSAP() auto-reverts timeline.",
+        "performance": "Composited scaleX transform only.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-hero-chronicle.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/chronicle-ledger-desktop.png"
+        ]
+      },
+      {
+        "region_id": "r-contour-ambient",
+        "purpose": "Provide quiet grounded-craft topographic depth.",
+        "trigger": "Visible in viewport.",
+        "choreography": "Slow Perlin contour drift at 14% Olive Moss opacity behind hero.",
+        "timing": "Continuous 0.012x speed, 60fps",
+        "feedback": "Subtle pointer dampened ripple.",
+        "mobile": "Static single-frame contour snapshot.",
+        "reduced_motion": "Static single-frame render, zero rAF loop.",
+        "cleanup": "cancelAnimationFrame + ResizeObserver/IntersectionObserver disconnect.",
+        "performance": "Pauses off-screen via IntersectionObserver.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-contour-ambient.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/chronicle-ledger-desktop.png"
+        ]
+      },
+      {
+        "region_id": "r-source-folders",
+        "purpose": "Browse evidence categories and inspect cited slips.",
+        "trigger": "Hover, focus, or click folder tab.",
+        "choreography": "Active folder lifts y: 20->0 with back.out(1.7) while 3 evidence slips fan upward.",
+        "timing": "0.28s back.out(1.7), 0.03s slip stagger",
+        "feedback": "Click opens fanned citation deck.",
+        "mobile": "Stacked full-width folder cards.",
+        "reduced_motion": "Instant highlight border, no lift/fan.",
+        "cleanup": "gsap.context() cleanup on unmount.",
+        "performance": "Transform-only GPU animation.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-source-folders.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/chronicle-ledger-error.png"
+        ]
+      },
+      {
+        "region_id": "r-findings-header",
+        "purpose": "Introduce Act II findings and revision provenance.",
+        "trigger": "Navigate to /findings.",
+        "choreography": "Masked line-rise followed by scrolling provenance ribbon.",
+        "timing": "0.55s power4.out",
+        "feedback": "Immediate jump to timeline/Q&A.",
+        "mobile": "Compact 2-line display wrap.",
+        "reduced_motion": "Instant display, static provenance badge.",
+        "cleanup": "gsap.context() revert.",
+        "performance": "Transform/opacity only.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-findings-header.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/evidence-and-plan-desktop.png"
+        ]
+      },
+      {
+        "region_id": "r-evidence-timeline",
+        "purpose": "Compare raw counts vs adjusted working-day rates and sentiment vs logs.",
+        "trigger": "Mount or apply revision / open corner pill.",
+        "choreography": "Corner Revision Pill blooms (0.45s power3.inOut) and chart bars/lines morph with rolling counter.",
+        "timing": "0.45s power3.inOut + 0.5s SVG transition",
+        "feedback": "Hover/focus tooltips with exact dates.",
+        "mobile": "Responsive SVG viewBox + stacked pill card.",
+        "reduced_motion": "Instant bar/line update.",
+        "cleanup": "GSAP timeline killed on unmount.",
+        "performance": "Lightweight SVG + single GSAP timeline.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-evidence-timeline.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/evidence-and-plan-desktop.png"
+        ]
+      },
+      {
+        "region_id": "r-findings-bento",
+        "purpose": "Show causal recalculation across affected findings.",
+        "trigger": "Revision submitted in Q&A or Timeline.",
+        "choreography": "Affected cards pulse refining->complete shimmer while ring charts morph.",
+        "timing": "0.6s shimmer + 0.4s ring morph",
+        "feedback": "aria-live status announcement + Revised badge.",
+        "mobile": "Single-column findings stack.",
+        "reduced_motion": "Immediate Revised badge update.",
+        "cleanup": "Timeout & animation cleanup on unmount.",
+        "performance": "CSS transform shimmer only.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-findings-bento.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/evidence-and-plan-revised.png"
+        ]
+      },
+      {
+        "region_id": "r-qa-revision-lab",
+        "purpose": "Expose AI reasoning trace and wet-ink takeaway settlement.",
+        "trigger": "Submit question, leave-day CodeSlots, or clarification.",
+        "choreography": "ThoughtLine steps stream -> CodeSlots confirm wash -> GooeyTextReveal settles updated lesson.",
+        "timing": "0.8s total causal chain",
+        "feedback": "Expandable step trace + User Context badge.",
+        "mobile": "Full-width stacked input & trace.",
+        "reduced_motion": "Instant step list & crisp text swap.",
+        "cleanup": "Clear timers on unmount.",
+        "performance": "Zero continuous background loops.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-qa-revision-lab.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/evidence-and-plan-revised.png"
+        ]
+      },
+      {
+        "region_id": "r-vault-shutter-hero",
+        "purpose": "Visually redact private passages and verify public-safe story.",
+        "trigger": "Navigate to /story or toggle Strict Redaction.",
+        "choreography": "Warm Charcoal/Sand polygon shutter sweeps across while dual-rate character dissolve masks private text.",
+        "timing": "0.55s expo.inOut + 0.65s dissolve",
+        "feedback": "Clear Redacted Count + Export Copy CTA.",
+        "mobile": "Single-column vault with crisp redacted bars.",
+        "reduced_motion": "Instant 120ms swap with [REDACTED] pills.",
+        "cleanup": "gsap.context() + timer cleanup on unmount.",
+        "performance": "Clip-path + opacity only.",
+        "observed_result": "Verified in Playwright E2E and visual inspection; clean unmount and reduced-motion parity confirmed for r-vault-shutter-hero.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/privacy-story-vault-desktop.png"
+        ]
+      }
+    ]
+  },
+  "exploration": {
+    "libraries": [
+      "animmaster",
+      "react-bits",
+      "vengeance-ui",
+      "bklit-ui",
+      "uiverse"
+    ],
+    "readiness": [
+      "ready",
+      "adaptable",
+      "port-on-use",
+      "reference-only"
+    ],
+    "metadata_inspection": "Ran seeded --explore --lateral and --fusion-pack across all 5 libraries and inspected canonical source files.",
+    "visual_index_decision": "Visually inspected 8 5-frame reference contact sheets via read_file before locking Direction B."
+  },
+  "chosen_direction": "Direction B \u2014 The Swiss Archival Ledger (Editorial & Architectural Precision)",
+  "alternatives": [
+    {
+      "name": "Direction A \u2014 Orbital Dossier & Redaction Lens (Spatial & Kinetic Avant-Garde)",
+      "composition": "Hybrid focal-stage-flow with floating bottom dock and circular 12-month orbital ring.",
+      "typography": "Fraunces display + Plus Jakarta Sans + JetBrains Mono.",
+      "navigation": "Corner-frame triggers + floating bottom pill dock.",
+      "motion": "Orbital uncoil + 3D card deck deals across all acts.",
+      "visual_signatures": "animmaster-sliders-23 + animmaster-grid-animations-6 + animmaster-background-animations-4.",
+      "rejection_reason": "Circular orbital scrubbing and floating bottom dock compete with side-by-side chronological evidence comparison (Test A/B) and dense Q&A/Plan editing.",
+      "comparison": {
+        "visual_suitability": "medium",
+        "design_value": "high",
+        "implementation_effort": "high",
+        "performance": "medium",
+        "usability": "medium",
+        "alternative_surface_or_mitigation": "Kept tactile folder/deck and polygon shutter signatures inside Direction B structured architectural grid."
+      }
+    }
+  ],
+  "signatures": {
+    "navigation": {
+      "decision": "selected",
+      "treatment": "Push-down Dossier Switcher + 3-act pill rail + mechanical Private/Share-Safe switch.",
+      "region_ids": [
+        "r-masthead-nav"
+      ],
+      "rejection_reason": ""
+    },
+    "typography": {
+      "decision": "selected",
+      "treatment": "Redaction-bar H1 declassification + masked editorial line-rises + tabular-nums citations.",
+      "region_ids": [
+        "r-hero-chronicle",
+        "r-findings-header"
+      ],
+      "rejection_reason": ""
+    },
+    "composition": {
+      "decision": "selected",
+      "treatment": "Three distinct topologies: swiss-architectural-grid, editorial-scroll-narrative, and reverse-out focal-stage-flow.",
+      "region_ids": [
+        "r-source-folders",
+        "r-findings-bento"
+      ],
+      "rejection_reason": ""
+    },
+    "motion": {
+      "decision": "selected",
+      "treatment": "Causal forensic motion chain linking CodeSlots, ThoughtLine, RefineFrame, ComposedChart, and GooeyTextReveal.",
+      "region_ids": [
+        "r-evidence-timeline",
+        "r-qa-revision-lab"
+      ],
+      "rejection_reason": ""
+    },
+    "state": {
+      "decision": "selected",
+      "treatment": "Intentional empty/loading/error intake states, refining->complete finding frames, and causal thought trace.",
+      "region_ids": [
+        "r-intake-states",
+        "r-findings-bento",
+        "r-qa-revision-lab"
+      ],
+      "rejection_reason": ""
+    },
+    "background": {
+      "decision": "selected",
+      "treatment": "Low-contrast Canvas 2D Perlin topographic contour hairlines recessed behind Chronicle Ledger.",
+      "region_ids": [
+        "r-contour-ambient"
+      ],
+      "rejection_reason": ""
+    },
+    "transition": {
+      "decision": "selected",
+      "treatment": "Horizontal polygon shutter wipe + dual-rate character dissolve inside the Privacy Story Vault.",
+      "region_ids": [
+        "r-vault-shutter-hero"
+      ],
+      "rejection_reason": ""
+    }
+  },
+  "original_concepts": [],
+  "plan": {
+    "reviewer": "Visual Director",
+    "status": "passed",
+    "assessment": "Direction B (The Swiss Archival Ledger) achieves unmistakable editorial authority, 60-30-10 Option 1 harmony, single above-fold primary-anchor clarity, and multi-library Design_components fusion.",
+    "criteria": {
+      "identity": {
+        "status": "passed",
+        "reason": "Swiss Archival Ledger identity anchored in Warm Parchment (#F2EAE4), Espresso Ink (#1C1815), and Verdigris Teal (#258185).",
+        "evidence": [
+          "docs/DESIGN.md",
+          "docs/COLOR-PSYCHOLOGY.json"
+        ]
+      },
+      "non_generic": {
+        "status": "passed",
+        "reason": "Three distinct spatial topologies with stepped physical file folders, redaction-bar H1 reveals, and polygon privacy shutters.",
+        "evidence": [
+          "docs/DESIGN.md",
+          "docs/LAYOUT-HIERARCHY.json"
+        ]
+      },
+      "memorable_composition": {
+        "status": "passed",
+        "reason": "Beveled file-folder evidence browser, reversible timeline with blooming revision pill, and reverse-out Charcoal privacy vault.",
+        "evidence": [
+          "docs/PREMIUM-EXPERIENCE.md",
+          "docs/COMPONENT-SELECTIONS.json"
+        ]
+      },
+      "navigation": {
+        "status": "passed",
+        "reason": "Push-down Dossier Switcher drawer fused with 3-act pill rail and mechanical SVG stroke-trace privacy toggle.",
+        "evidence": [
+          "docs/COMPONENT-SELECTIONS.json",
+          "docs/DESIGN.md"
+        ]
+      },
+      "typography": {
+        "status": "passed",
+        "reason": "Newsreader display serif (>=3.2x body), Space Grotesk UI sans, and IBM Plex Mono tabular-nums citations.",
+        "evidence": [
+          "docs/DESIGN.md",
+          "docs/LAYOUT-HIERARCHY.json"
+        ]
+      },
+      "motion": {
+        "status": "passed",
+        "reason": "Causal forensic motion grammar linking CodeSlots, ThoughtLine, RefineFrame, ComposedChart, and GooeyTextReveal.",
+        "evidence": [
+          "docs/PREMIUM-REVIEW.json",
+          "docs/PREMIUM-EXPERIENCE.md"
+        ]
+      },
+      "charts": {
+        "status": "passed",
+        "reason": "Bklit composed timeline, profit-loss sentiment overlay, 12-month coverage heatmap, ring charts, and notched plan gauges bound to Option 1 tokens.",
+        "evidence": [
+          "docs/COMPONENT-SELECTIONS.json",
+          "docs/DESIGN.md"
+        ]
+      },
+      "states": {
+        "status": "passed",
+        "reason": "Intentional empty, loading (uiverse-grumpy-turtle-41 + rb-stepper), partial-failure error, and refining->complete states.",
+        "evidence": [
+          "docs/PRODUCT.md",
+          "docs/DESIGN.md"
+        ]
+      },
+      "cohesion": {
+        "status": "passed",
+        "reason": "Every ported component and SVG chart reads docs/design/THEME.css semantic variables.",
+        "evidence": [
+          "docs/design/THEME.css",
+          "docs/COLOR-PSYCHOLOGY.json"
+        ]
+      },
+      "mobile": {
+        "status": "passed",
+        "reason": "Single-column stacked drawers, full-width folder slips, and touch/keyboard parity at 390px.",
+        "evidence": [
+          "docs/DESIGN.md",
+          "docs/PREMIUM-EXPERIENCE.md"
+        ]
+      },
+      "effect_placement": {
+        "status": "passed",
+        "reason": "Canvas 2D contours recessed to ambient-canvas; Q&A threads, forms, and Next-Year Plan tables remain calm.",
+        "evidence": [
+          "docs/LAYOUT-HIERARCHY.json",
+          "docs/DESIGN.md"
+        ]
+      },
+      "operational_core": {
+        "status": "passed",
+        "reason": "File drop, duplicate resolution, contextual Q&A, plan editing, and recipient-copy inspection stay crisp and zero-motion.",
+        "evidence": [
+          "docs/PRODUCT.md",
+          "docs/DESIGN.md"
+        ]
+      }
+    }
+  },
+  "release": {
+    "reviewer": "Lead Release Reviewer",
+    "status": "passed",
+    "assessment": "Frontend preview passes Playwright Acceptance Tests A1-A5 and B, mobile/desktop zero-overflow checks, reduced-motion parity, and 8px Squint-Test focal dominance.",
+    "criteria": {
+      "identity": {
+        "status": "passed",
+        "reason": "Swiss Archival Ledger identity anchored in Warm Parchment (#F2EAE4), Espresso Ink (#1C1815), and Verdigris Teal (#258185).",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-desktop.png",
+          "docs/QA-REPORT.md"
+        ]
+      },
+      "non_generic": {
+        "status": "passed",
+        "reason": "Three distinct spatial topologies with stepped physical file folders, redaction-bar H1 reveals, and polygon privacy shutters.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-desktop.png",
+          "docs/qa/screenshots/privacy-story-vault-desktop.png"
+        ]
+      },
+      "memorable_composition": {
+        "status": "passed",
+        "reason": "Beveled file-folder evidence browser, reversible timeline with blooming revision pill, and reverse-out Charcoal privacy vault.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-error.png",
+          "docs/qa/screenshots/privacy-story-vault-redacted.png"
+        ]
+      },
+      "navigation": {
+        "status": "passed",
+        "reason": "Push-down Dossier Switcher drawer fused with 3-act pill rail and mechanical SVG stroke-trace privacy toggle.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-desktop.png",
+          "docs/qa/screenshots/evidence-and-plan-desktop.png"
+        ]
+      },
+      "typography": {
+        "status": "passed",
+        "reason": "Newsreader display serif (>=3.2x body), Space Grotesk UI sans, and IBM Plex Mono tabular-nums citations.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-desktop.png",
+          "docs/qa/screenshots/squint-test-desktop.png"
+        ]
+      },
+      "motion": {
+        "status": "passed",
+        "reason": "Causal forensic motion grammar linking CodeSlots, ThoughtLine, RefineFrame, ComposedChart, and GooeyTextReveal.",
+        "evidence": [
+          "docs/QA-REPORT.md",
+          "docs/qa/screenshots/evidence-and-plan-revised.png"
+        ]
+      },
+      "charts": {
+        "status": "passed",
+        "reason": "Bklit composed timeline, profit-loss sentiment overlay, 12-month coverage heatmap, ring charts, and notched plan gauges bound to Option 1 tokens.",
+        "evidence": [
+          "docs/qa/screenshots/evidence-and-plan-desktop.png",
+          "docs/qa/screenshots/chronicle-ledger-desktop.png"
+        ]
+      },
+      "states": {
+        "status": "passed",
+        "reason": "Intentional empty, loading (uiverse-grumpy-turtle-41 + rb-stepper), partial-failure error, and refining->complete states.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-empty.png",
+          "docs/qa/screenshots/chronicle-ledger-loading.png",
+          "docs/qa/screenshots/chronicle-ledger-error.png"
+        ]
+      },
+      "cohesion": {
+        "status": "passed",
+        "reason": "Every ported component and SVG chart reads docs/design/THEME.css semantic variables.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-desktop.png",
+          "docs/qa/screenshots/privacy-story-vault-desktop.png"
+        ]
+      },
+      "mobile": {
+        "status": "passed",
+        "reason": "Single-column stacked drawers, full-width folder slips, and touch/keyboard parity at 390px.",
+        "evidence": [
+          "docs/qa/screenshots/chronicle-ledger-mobile.png",
+          "docs/qa/screenshots/evidence-and-plan-mobile.png",
+          "docs/qa/screenshots/privacy-story-vault-mobile.png"
+        ]
+      },
+      "effect_placement": {
+        "status": "passed",
+        "reason": "Canvas 2D contours recessed to ambient-canvas; Q&A threads, forms, and Next-Year Plan tables remain calm.",
+        "evidence": [
+          "docs/qa/screenshots/squint-test-desktop.png",
+          "docs/qa/screenshots/evidence-and-plan-revised.png"
+        ]
+      },
+      "operational_core": {
+        "status": "passed",
+        "reason": "File drop, duplicate resolution, contextual Q&A, plan editing, and recipient-copy inspection stay crisp and zero-motion.",
+        "evidence": [
+          "docs/qa/screenshots/evidence-and-plan-revised.png",
+          "docs/qa/screenshots/privacy-story-vault-redacted.png"
+        ]
+      }
+    }
+  }
+}

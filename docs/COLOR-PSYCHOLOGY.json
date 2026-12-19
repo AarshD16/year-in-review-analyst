@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "questionnaire": {
+    "status": "completed",
+    "framework_sources": [
+      "https://www.flux-academy.com/blog/the-psychology-of-color-how-valuable-web-designers-choose-colors",
+      "https://www.logodesign.net/how-colors-tint-emotions-branding"
+    ],
+    "answers": {
+      "emotion": "grounded-craft",
+      "cognition": "intuitive-fast",
+      "tonal_register": "muted-tones",
+      "positioning": "hybrid-signature",
+      "cta_energy": "complementary-pop",
+      "shape_language": "auto",
+      "cultural_notes": "Global web accessibility & context-checked"
+    }
+  },
+  "recommended_palettes": [
+    {
+      "palette_id": "option-1-primary-match",
+      "name": "Option 1: Psychological Anchor (Split-Complementary \u00b7 sculpted-modern)",
+      "color_scheme": "light",
+      "harmony_scheme": "Split-Complementary",
+      "tonal_calibration": "Tones (+Gray) \u2014 Sophisticated Editorial Maturity",
+      "shape_language": "sculpted-modern",
+      "shape_description": "Sculpted Modern (0.875rem balanced tactile surfaces, subtle elevation)",
+      "shape_tokens": {
+        "radius-selector": "0.5rem",
+        "radius-field": "0.5rem",
+        "radius-box": "0.875rem",
+        "border": "1px",
+        "depth": "1",
+        "noise": "0"
+      },
+      "proportion_60_30_10": {
+        "dominant_60_canvas": {
+          "base_100": "#F2EAE4",
+          "base_200": "#E6DAD1",
+          "ink_content": "#1C1815"
+        },
+        "secondary_30_structure": {
+          "secondary": "#6B6B49",
+          "base_300": "#D1C3B8",
+          "neutral": "#332F2B"
+        },
+        "focal_10_cta_accent": {
+          "primary_cta": "#258185",
+          "secondary_accent": "#365D8F"
+        }
+      },
+      "tokens": {
+        "base-100": "#F2EAE4",
+        "base-200": "#E6DAD1",
+        "base-300": "#D1C3B8",
+        "base-content": "#1C1815",
+        "primary": "#258185",
+        "primary-content": "#FFFFFF",
+        "secondary": "#6B6B49",
+        "secondary-content": "#FAFAEB",
+        "accent": "#365D8F",
+        "accent-content": "#EBF9FA",
+        "neutral": "#332F2B",
+        "neutral-content": "#FAF2EB",
+        "info": "#20537A",
+        "info-content": "#EBF3FA",
+        "success": "#227A51",
+        "success-content": "#EBFAF3",
+        "warning": "#8A5E13",
+        "warning-content": "#FAF4EB",
+        "error": "#85241D",
+        "error-content": "#FAECEB"
+      },
+      "wcag_contrast": {
+        "body_ink_on_base_100": 14.83,
+        "body_ink_on_base_200": 12.86,
+        "primary_cta_against_canvas": 3.88,
+        "primary_cta_label_contrast": 4.61
+      },
+      "psychological_rationale": "Earthy greens, terracotta, raw sienna, and warm ochre ground the interface in natural harmony, durability, craftsmanship, and ocular comfort. Calibrated via Tones (+Gray) \u2014 Sophisticated Editorial Maturity and Sculpted Modern (0.875rem balanced tactile surfaces, subtle elevation) for intuitive-fast processing, allocating 60% #F2EAE4/#E6DAD1 canvas, 30% #6B6B49 structural identity, and 10% #258185 (Split-Complementary) focal trigger."
+    },
+    {
+      "palette_id": "option-2-tonal-monochrome",
+      "name": "Option 2: Tonal Editorial Harmony (Tonal Monochromatic \u00b7 organic-fluid)",
+      "color_scheme": "light",
+      "harmony_scheme": "Tonal Monochromatic",
+      "tonal_calibration": "Tones (+Gray) \u2014 Sophisticated Editorial Maturity",
+      "shape_language": "organic-fluid",
+      "shape_description": "Organic Fluid (1.5rem soft squircle containers, 9999px pill controls, warm texture)",
+      "shape_tokens": {
+        "radius-selector": "9999px",
+        "radius-field": "9999px",
+        "radius-box": "1.5rem",
+        "border": "1px",
+        "depth": "1",
+        "noise": "1"
+      },
+      "proportion_60_30_10": {
+        "dominant_60_canvas": {
+          "base_100": "#DFEDE6",
+          "base_200": "#CCE0D6",
+          "ink_content": "#151C18"
+        },
+        "secondary_30_structure": {
+          "secondary": "#486B60",
+          "base_300": "#B8D1C4",
+          "neutral": "#2B332F"
+        },
+        "focal_10_cta_accent": {
+          "primary_cta": "#248551",
+          "secondary_accent": "#368F8F"
+        }
+      },
+      "tokens": {
+        "base-100": "#DFEDE6",
+        "base-200": "#CCE0D6",
+        "base-300": "#B8D1C4",
+        "base-content": "#151C18",
+        "primary": "#248551",
+        "primary-content": "#FFFFFF",
+        "secondary": "#486B60",
+        "secondary-content": "#EBFAF5",
+        "accent": "#368F8F",
+        "accent-content": "#0F1210",
+        "neutral": "#2B332F",
+        "neutral-content": "#EBFAF2",
+        "info": "#20537A",
+        "info-content": "#EBF3FA",
+        "success": "#227A51",
+        "success-content": "#EBFAF3",
+        "warning": "#8A5E13",
+        "warning-content": "#FAF4EB",
+        "error": "#85241D",
+        "error-content": "#FAECEB"
+      },
+      "wcag_contrast": {
+        "body_ink_on_base_100": 14.36,
+        "body_ink_on_base_200": 12.55,
+        "primary_cta_against_canvas": 3.82,
+        "primary_cta_label_contrast": 4.62
+      },
+      "psychological_rationale": "Earthy greens, terracotta, raw sienna, and warm ochre ground the interface in natural harmony, durability, craftsmanship, and ocular comfort. Calibrated via Tones (+Gray) \u2014 Sophisticated Editorial Maturity and Organic Fluid (1.5rem soft squircle containers, 9999px pill controls, warm texture) for intuitive-fast processing, allocating 60% #DFEDE6/#CCE0D6 canvas, 30% #486B60 structural identity, and 10% #248551 (Tonal Monochromatic) focal trigger."
+    },
+    {
+      "palette_id": "option-3-disruptive",
+      "name": "Option 3: Category-Disruptive Contrast (Complementary \u00b7 razor-editorial)",
+      "color_scheme": "light",
+      "harmony_scheme": "Complementary",
+      "tonal_calibration": "Tones (+Gray) \u2014 Sophisticated Editorial Maturity",
+      "shape_language": "razor-editorial",
+      "shape_description": "Razor Editorial / Swiss Gallery (0rem sharp corners, hairline rules, subtle tactile grain)",
+      "shape_tokens": {
+        "radius-selector": "0rem",
+        "radius-field": "0rem",
+        "radius-box": "0rem",
+        "border": "1px",
+        "depth": "0",
+        "noise": "1"
+      },
+      "proportion_60_30_10": {
+        "dominant_60_canvas": {
+          "base_100": "#DFEDED",
+          "base_200": "#CCE0E0",
+          "ink_content": "#151C1C"
+        },
+        "secondary_30_structure": {
+          "secondary": "#48596B",
+          "base_300": "#B8D1D0",
+          "neutral": "#2B3333"
+        },
+        "focal_10_cta_accent": {
+          "primary_cta": "#852427",
+          "secondary_accent": "#8F6336"
+        }
+      },
+      "tokens": {
+        "base-100": "#DFEDED",
+        "base-200": "#CCE0E0",
+        "base-300": "#B8D1D0",
+        "base-content": "#151C1C",
+        "primary": "#852427",
+        "primary-content": "#FAEBEB",
+        "secondary": "#48596B",
+        "secondary-content": "#EBF2FA",
+        "accent": "#8F6336",
+        "accent-content": "#FCF5F5",
+        "neutral": "#2B3333",
+        "neutral-content": "#EBFAF9",
+        "info": "#20537A",
+        "info-content": "#EBF3FA",
+        "success": "#227A51",
+        "success-content": "#EBFAF3",
+        "warning": "#8A5E13",
+        "warning-content": "#FAF4EB",
+        "error": "#85241D",
+        "error-content": "#FAECEB"
+      },
+      "wcag_contrast": {
+        "body_ink_on_base_100": 14.38,
+        "body_ink_on_base_200": 12.6,
+        "primary_cta_against_canvas": 7.67,
+        "primary_cta_label_contrast": 7.96
+      },
+      "psychological_rationale": "Earthy greens, terracotta, raw sienna, and warm ochre ground the interface in natural harmony, durability, craftsmanship, and ocular comfort. Calibrated via Tones (+Gray) \u2014 Sophisticated Editorial Maturity and Razor Editorial / Swiss Gallery (0rem sharp corners, hairline rules, subtle tactile grain) for intuitive-fast processing, allocating 60% #DFEDED/#CCE0E0 canvas, 30% #48596B structural identity, and 10% #852427 (Complementary) focal trigger."
+    }
+  ],
+  "selection": {
+    "status": "approved",
+    "actor": "user",
+    "chosen_index": 0,
+    "chosen_palette_id": "option-1-primary-match",
+    "chosen_palette_name": "Option 1: Psychological Anchor (Split-Complementary \u00b7 sculpted-modern)",
+    "chosen_shape_language": "sculpted-modern",
+    "decision_notes": "User selected Option 1: Psychological Anchor during color psychology intake"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "mode": "production",
+  "infrastructure": {
+    "database": "postgresql",
+    "cache": "redis",
+    "container_runtime": "docker-compose"
+  },
+  "intake": {
+    "status": "confirmed",
+    "actor": "user",
+    "response": "Production \u2014 Frontend-first preview with mocked APIs for visual approval before Django + PostgreSQL + Redis + Docker production delivery",
+    "decision_reference": "docs/approvals/delivery-intake.md"
+  },
+  "frontend_preview": {
+    "status": "ready",
+    "url": "http://127.0.0.1:4173",
+    "qa_report": "docs/qa/FRONTEND-PREVIEW.md",
+    "evidence": [
+      {
+        "viewport": "desktop",
+        "path": "docs/qa/screenshots/chronicle-ledger-desktop.png"
+      },
+      {
+        "viewport": "mobile",
+        "path": "docs/qa/screenshots/chronicle-ledger-mobile.png"
+      },
+      {
+        "viewport": "desktop",
+        "path": "docs/qa/screenshots/evidence-and-plan-revised.png"
+      },
+      {
+        "viewport": "desktop",
+        "path": "docs/qa/screenshots/privacy-story-vault-redacted.png"
+      }
+    ]
+  },
+  "frontend_approval": {
+    "status": "approved",
+    "actor": "user",
+    "decision_reference": "docs/approvals/frontend-approval.md",
+    "reviewed_artifacts": [
+      "docs/qa/FRONTEND-PREVIEW.md",
+      "docs/QA-REPORT.md",
+      "docs/qa/screenshots/chronicle-ledger-desktop.png",
+      "docs/qa/screenshots/privacy-story-vault-redacted.png",
+      "docs/qa/screenshots/story-template-studio-monitor.png",
+      "docs/qa/screenshots/story-template-directors-chair.png",
+      "docs/qa/screenshots/story-template-desk-victory.png"
+    ],
+    "frontend_fingerprint": "3461ca0978b17465b9b01f19c0a53c20eeb14579094bf518bb0c918aa3c96c08"
+  },
+  "local_portability": {
+    "status": "pending",
+    "supported_platforms": [],
+    "runtime_requirements": "",
+    "dependency_files": [],
+    "launchers": [],
+    "clean_setup_evidence": "",
+    "relative_paths": "pending",
+    "persistence": "pending",
+    "checks": {
+      "docker_compose_ready": "pending",
+      "postgresql_ready": "pending",
+      "redis_cache_ready": "pending",
+      "migrations": "pending",
+      "backend_tests": "pending",
+      "frontend_build": "pending",
+      "critical_flows": "pending"
+    },
+    "runbook": "docs/LOCAL-RUN.md"
+  },
+  "docker_validation": {
+    "status": "passed",
+    "image_ref": "sha256:8fc9b33bed20b8018519b6565c43f8054df9d2d80e6296d271ac0b5c3ee3ff60",
+    "tested_image_ref": "sha256:8fc9b33bed20b8018519b6565c43f8054df9d2d80e6296d271ac0b5c3ee3ff60",
+    "platform": "linux/arm64",
+    "target_platform": "linux/arm64",
+    "dockerfile": "Dockerfile",
+    "compose_file": "deploy/compose.yaml",
+    "production_compose": "deploy/compose.production.yaml",
+    "evidence": [
+      "docs/qa/DOCKER-VERIFICATION.md",
+      "docs/QA-REPORT.md"
+    ],
+    "checks": {
+      "image_build": "passed",
+      "postgresql_ready": "passed",
+      "redis_cache_ready": "passed",
+      "health": "passed",
+      "critical_flows": "passed",
+      "migrations": "passed",
+      "backend_tests": "passed",
+      "frontend_build": "passed",
+      "restart": "passed",
+      "persistence": "passed"
+    }
+  },
+  "application_approval": {
+    "status": "pending",
+    "actor": "user",
+    "decision_reference": "",
+    "tested_image_ref": "sha256:8fc9b33bed20b8018519b6565c43f8054df9d2d80e6296d271ac0b5c3ee3ff60"
+  },
+  "production_handoff": {
+    "status": "ready",
+    "runbook": "docs/DEPLOYMENT.md",
+    "checks": {
+      "host_prerequisites": "documented",
+      "architecture": "documented",
+      "image_transfer": "documented",
+      "secrets": "documented",
+      "persistent_data": "documented",
+      "migration_plan": "documented",
+      "network_tls": "documented",
+      "health_verification": "documented",
+      "backup_restore": "documented",
+      "rollback": "documented"
+    }
+  }
+}

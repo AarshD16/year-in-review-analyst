@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "framework_source": "https://www.flux-academy.com/blog/understanding-hierarchy-in-design",
+  "status": "verified",
+  "seed": "year-in-review-analyst",
+  "global_grid_and_spacing": {
+    "grid_system": "Full-bleed spatial canvas with peripheral corner-frame HUD anchors and generous negative space",
+    "navigation_archetype": "split-brand-and-kinetic-drawer",
+    "type_scale_ratio": "Display H1 >= 3.0x body (modular typographic contrast tuned to layout topology)",
+    "macro_to_micro_whitespace_ratio": ">= 3.5x macro section whitespace relative to internal Gestalt proximity gaps",
+    "color_60_30_10_coupling": "60% ambient-canvas/surfaces, 30% secondary-guide structure, <=10% visual area reserved for primary-anchor & conversion CTA triggers"
+  },
+  "screens": [
+    {
+      "screen_id": "chronicle-ledger",
+      "primary_goal": "Guide visitors on chronicle-ledger effortlessly from first-glance focal discovery to primary conversion.",
+      "scanning_pattern": "focal-stage-flow",
+      "primary_focal_anchor": "r-hero-chronicle",
+      "eye_path_sequence": [
+        "r-hero-chronicle",
+        "r-masthead-nav",
+        "r-source-folders",
+        "r-coverage-heatmap",
+        "r-intake-states",
+        "r-intake-forms"
+      ],
+      "placements": [
+        {
+          "region_id": "r-masthead-nav",
+          "focal_rank": "secondary-guide",
+          "z_depth_layer": "midground",
+          "viewport_fold": "above-fold",
+          "placement_zone": "nav-split-brand-and-kinetic-drawer",
+          "color_proportion_role": "30-secondary-structure",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "chronicle-ledger-secondary-guide-locus"
+        },
+        {
+          "region_id": "r-hero-chronicle",
+          "focal_rank": "primary-anchor",
+          "z_depth_layer": "foreground",
+          "viewport_fold": "above-fold",
+          "placement_zone": "above-fold-focal-power-point",
+          "color_proportion_role": "10-focal-cta-accent",
+          "scale_and_whitespace_rule": "Display H1 >= 3x body scale with >= 64px isolating negative space and 10% primary CTA anchor",
+          "proximity_group": "chronicle-ledger-primary-anchor-locus"
+        },
+        {
+          "region_id": "r-contour-ambient",
+          "focal_rank": "ambient-canvas",
+          "z_depth_layer": "background",
+          "viewport_fold": "above-fold",
+          "placement_zone": "viewport-backdrop",
+          "color_proportion_role": "60-dominant-canvas",
+          "scale_and_whitespace_rule": "Recessed low-contrast backdrop supporting foreground legibility",
+          "proximity_group": "chronicle-ledger-ambient-canvas-locus"
+        },
+        {
+          "region_id": "r-source-folders",
+          "focal_rank": "secondary-guide",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "structural-guide-zone",
+          "color_proportion_role": "30-secondary-structure",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "chronicle-ledger-secondary-guide-locus"
+        },
+        {
+          "region_id": "r-coverage-heatmap",
+          "focal_rank": "secondary-guide",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "structural-guide-zone",
+          "color_proportion_role": "30-secondary-structure",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "chronicle-ledger-secondary-guide-locus"
+        },
+        {
+          "region_id": "r-intake-states",
+          "focal_rank": "tertiary-detail",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "proximal-content-group",
+          "color_proportion_role": "neutral-high-legibility-ink",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "chronicle-ledger-tertiary-detail-locus"
+        },
+        {
+          "region_id": "r-intake-forms",
+          "focal_rank": "tertiary-detail",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "proximal-content-group",
+          "color_proportion_role": "neutral-high-legibility-ink",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "chronicle-ledger-tertiary-detail-locus"
+        }
+      ]
+    },
+    {
+      "screen_id": "evidence-and-plan",
+      "primary_goal": "Guide visitors on evidence-and-plan effortlessly from first-glance focal discovery to primary conversion.",
+      "scanning_pattern": "split-screen-asymmetry",
+      "primary_focal_anchor": "r-findings-header",
+      "eye_path_sequence": [
+        "r-findings-header",
+        "r-evidence-timeline",
+        "r-findings-bento",
+        "r-qa-revision-lab",
+        "r-plan-measures"
+      ],
+      "placements": [
+        {
+          "region_id": "r-findings-header",
+          "focal_rank": "primary-anchor",
+          "z_depth_layer": "foreground",
+          "viewport_fold": "above-fold",
+          "placement_zone": "above-fold-focal-power-point",
+          "color_proportion_role": "10-focal-cta-accent",
+          "scale_and_whitespace_rule": "Display H1 >= 3x body scale with >= 64px isolating negative space and 10% primary CTA anchor",
+          "proximity_group": "evidence-and-plan-primary-anchor-locus"
+        },
+        {
+          "region_id": "r-evidence-timeline",
+          "focal_rank": "secondary-guide",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "structural-guide-zone",
+          "color_proportion_role": "30-secondary-structure",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "evidence-and-plan-secondary-guide-locus"
+        },
+        {
+          "region_id": "r-findings-bento",
+          "focal_rank": "tertiary-detail",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "proximal-content-group",
+          "color_proportion_role": "neutral-high-legibility-ink",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "evidence-and-plan-tertiary-detail-locus"
+        },
+        {
+          "region_id": "r-qa-revision-lab",
+          "focal_rank": "tertiary-detail",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "proximal-content-group",
+          "color_proportion_role": "neutral-high-legibility-ink",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "evidence-and-plan-tertiary-detail-locus"
+        },
+        {
+          "region_id": "r-plan-measures",
+          "focal_rank": "tertiary-detail",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "proximal-content-group",
+          "color_proportion_role": "neutral-high-legibility-ink",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "evidence-and-plan-tertiary-detail-locus"
+        }
+      ]
+    },
+    {
+      "screen_id": "privacy-story-vault",
+      "primary_goal": "Guide visitors on privacy-story-vault effortlessly from first-glance focal discovery to primary conversion.",
+      "scanning_pattern": "split-screen-asymmetry",
+      "primary_focal_anchor": "r-vault-shutter-hero",
+      "eye_path_sequence": [
+        "r-vault-shutter-hero",
+        "r-story-preview-modal"
+      ],
+      "placements": [
+        {
+          "region_id": "r-vault-shutter-hero",
+          "focal_rank": "primary-anchor",
+          "z_depth_layer": "foreground",
+          "viewport_fold": "above-fold",
+          "placement_zone": "above-fold-focal-power-point",
+          "color_proportion_role": "10-focal-cta-accent",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "privacy-story-vault-secondary-guide-locus"
+        },
+        {
+          "region_id": "r-story-preview-modal",
+          "focal_rank": "tertiary-detail",
+          "z_depth_layer": "midground",
+          "viewport_fold": "below-fold-or-progressive",
+          "placement_zone": "proximal-content-group",
+          "color_proportion_role": "neutral-high-legibility-ink",
+          "scale_and_whitespace_rule": "Tight Gestalt internal proximity (<= 12-16px) separated by >= 48px macro section spacing",
+          "proximity_group": "privacy-story-vault-tertiary-detail-locus"
+        }
+      ]
+    }
+  ],
+  "squint_test": {
+    "status": "passed",
+    "blur_radius_px": 8,
+    "observed_first_element": "Declassify your year into verifiable evidence. H1 in Espresso Ink (#1C1815) on Warm Parchment (#F2EAE4)",
+    "observed_cta_pop": "Sole above-fold Verdigris Teal (#258185) Inspect Verified Findings & Q&A CTA stands out cleanly with zero competing teal accents in masthead",
+    "evidence": [
+      "docs/qa/screenshots/squint-test-desktop.png",
+      "docs/qa/screenshots/chronicle-ledger-desktop.png"
+    ]
+  }
+}

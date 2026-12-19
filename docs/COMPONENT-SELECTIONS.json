@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "theme": {
+    "palette_source": "psychology-questionnaire-approved",
+    "palette_summary": "Option 1: Psychological Anchor (60% Warm Parchment #F2EAE4/#E6DAD1, Espresso Ink #1C1815; 30% Olive Moss #6B6B49, Sand #D1C3B8, Warm Charcoal #332F2B; 10% Verdigris Teal #258185 CTA, Slate Indigo #365D8F; sculpted-modern 0.875rem radii).",
+    "psychology_artifact": "docs/COLOR-PSYCHOLOGY.json",
+    "implementation_path": "frontend/src/styles/theme.css",
+    "application_entry": "frontend/src/main.tsx",
+    "qa_status": "passed"
+  },
+  "region_classification": [
+    {
+      "region_type": "navigation",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "hero-header",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "kpi-statistics",
+      "applicability": "not-applicable",
+      "reason": "Metrics are integrated into Bklit composed/ring/gauge charts and narrative findings rather than isolated KPI tiles."
+    },
+    {
+      "region_type": "cards",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "buttons",
+      "applicability": "not-applicable",
+      "reason": "Primary and secondary actions use semantic Option 1 theme buttons fused directly inside hero, navigation, and modal regions."
+    },
+    {
+      "region_type": "search",
+      "applicability": "not-applicable",
+      "reason": "Citation quick-jump filtering is embedded directly inside the Findings Ledger and Archival Folder browser."
+    },
+    {
+      "region_type": "forms",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "tables",
+      "applicability": "not-applicable",
+      "reason": "Tabular data is rendered inside structured citation slips and editable Next-Year Plan action rows."
+    },
+    {
+      "region_type": "charts",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "lists",
+      "applicability": "not-applicable",
+      "reason": "Evidence and Q&A turns are organized inside stepped archival folders, accordions, and causal status displays."
+    },
+    {
+      "region_type": "grids",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "loaders",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "progress",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "step-flows",
+      "applicability": "not-applicable",
+      "reason": "Multi-step ingestion tracking is fused inside r-intake-states via rb-stepper."
+    },
+    {
+      "region_type": "accordions",
+      "applicability": "not-applicable",
+      "reason": "Expandable citation proof drawers are fused inside r-findings-bento via vui-faq-accordion."
+    },
+    {
+      "region_type": "modals",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "tooltips",
+      "applicability": "not-applicable",
+      "reason": "Chart hover readouts and citation locators are built natively into Bklit charts and inline badges."
+    },
+    {
+      "region_type": "backgrounds",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "page-transitions",
+      "applicability": "not-applicable",
+      "reason": "Chapter switching uses smooth scroll/route transitions and the r-vault-shutter-hero redaction wipe."
+    },
+    {
+      "region_type": "text-effects",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "empty-states",
+      "applicability": "not-applicable",
+      "reason": "Designed empty state is integrated directly into chronicle-ledger required_states and r-intake-states."
+    },
+    {
+      "region_type": "status-displays",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "section-transitions",
+      "applicability": "used",
+      "reason": "Active region in Swiss Archival Ledger composition."
+    },
+    {
+      "region_type": "footer",
+      "applicability": "not-applicable",
+      "reason": "Minimal archival provenance colophon is integrated at the bottom of each screen without a separate footer widget."
+    },
+    {
+      "region_type": "onboarding",
+      "applicability": "not-applicable",
+      "reason": "First-run guidance is handled directly by the chronicle-ledger empty state and fixture switcher."
+    },
+    {
+      "region_type": "notifications",
+      "applicability": "not-applicable",
+      "reason": "Revision propagation feedback is surfaced inline via rb-thought-line and rb-refine-frame status chips."
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "chronicle-ledger",
+      "route": "/",
+      "required_states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/screenshots/chronicle-ledger-desktop.png",
+          "viewport": "desktop",
+          "state": "default"
+        },
+        {
+          "path": "docs/qa/screenshots/chronicle-ledger-mobile.png",
+          "viewport": "mobile",
+          "state": "default"
+        },
+        {
+          "path": "docs/qa/screenshots/chronicle-ledger-empty.png",
+          "viewport": "desktop",
+          "state": "empty"
+        },
+        {
+          "path": "docs/qa/screenshots/chronicle-ledger-loading.png",
+          "viewport": "desktop",
+          "state": "loading"
+        },
+        {
+          "path": "docs/qa/screenshots/chronicle-ledger-error.png",
+          "viewport": "desktop",
+          "state": "error"
+        },
+        {
+          "path": "docs/qa/screenshots/squint-test-desktop.png",
+          "viewport": "desktop",
+          "state": "default"
+        }
+      ]
+    },
+    {
+      "screen_id": "evidence-and-plan",
+      "route": "/findings",
+      "required_states": [
+        "default",
+        "revised"
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/screenshots/evidence-and-plan-desktop.png",
+          "viewport": "desktop",
+          "state": "default"
+        },
+        {
+          "path": "docs/qa/screenshots/evidence-and-plan-mobile.png",
+          "viewport": "mobile",
+          "state": "default"
+        },
+        {
+          "path": "docs/qa/screenshots/evidence-and-plan-revised.png",
+          "viewport": "desktop",
+          "state": "revised"
+        }
+      ]
+    },
+    {
+      "screen_id": "privacy-story-vault",
+      "route": "/story",
+      "required_states": [
+        "default",
+        "redacted"
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/screenshots/privacy-story-vault-desktop.png",
+          "viewport": "desktop",
+          "state": "default"
+        },
+        {
+          "path": "docs/qa/screenshots/privacy-story-vault-mobile.png",
+          "viewport": "mobile",
+          "state": "default"
+        },
+        {
+          "path": "docs/qa/screenshots/privacy-story-vault-redacted.png",
+          "viewport": "desktop",
+          "state": "redacted"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "r-masthead-nav",
+      "screen": "chronicle-ledger",
+      "region_type": "navigation",
+      "experience_role": "visual-signature",
+      "component_id": "animmaster-navigation-menus-20",
+      "library": "animmaster",
+      "readiness": "port-on-use",
+      "canonical_source": ".office-factory/design-system/component-libraries/animmaster/navigation-menus/navigation-menus-20/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/DossierMastheadDrawer.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "completed",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Persistent archival masthead with push-down Dossier Switcher, 3-act pill rail, and mechanical Private/Share-Safe switch.",
+      "selection_reason": "Push-down Warm Parchment drawer preserves workspace context while switching between Individual (Test A), Team (Test B), and Blank datasets.",
+      "searched_categories": [
+        "navigation",
+        "navigation-menus",
+        "form-control"
+      ],
+      "candidates": [
+        {
+          "component_id": "animmaster-navigation-menus-20",
+          "reason": "Selected primary push-down editorial masthead drawer."
+        },
+        {
+          "component_id": "animmaster-navigation-menus-16",
+          "reason": "Full-screen 4-column shutter obscures the active workspace.",
+          "comparison": {
+            "visual_suitability": "high",
+            "design_value": "high",
+            "implementation_effort": "medium",
+            "performance": "low",
+            "usability": "medium",
+            "alternative_surface_or_mitigation": "Reserved shutter motif for r-vault-shutter-hero instead."
+          }
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "rb-pill-nav",
+          "library": "react-bits",
+          "readiness": "ready",
+          "canonical_source": ".office-factory/design-system/react-bits/components/pill-nav/PillNav.tsx",
+          "role_in_fusion": "Horizontal 3-act chapter navigation rail inside masthead.",
+          "implementation_path": "frontend/src/components/ported/DossierMastheadDrawer.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        },
+        {
+          "component_id": "uiverse-dull-dolphin-3",
+          "library": "uiverse",
+          "readiness": "port-on-use",
+          "canonical_source": ".office-factory/design-system/component-libraries/uiverse/design-components/uiverse-dull-dolphin-3/source",
+          "role_in_fusion": "Mechanical SVG stroke-trace Private/Share-Safe mode toggle.",
+          "implementation_path": "frontend/src/components/ported/DossierMastheadDrawer.tsx",
+          "port_status": "completed",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-desktop.png",
+        "docs/qa/screenshots/chronicle-ledger-mobile.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-hero-chronicle",
+      "screen": "chronicle-ledger",
+      "region_type": "hero-header",
+      "experience_role": "visual-signature",
+      "component_id": "animmaster-text-animations-15",
+      "library": "animmaster",
+      "readiness": "adaptable",
+      "canonical_source": ".office-factory/design-system/component-libraries/animmaster/text-animations/text-animations-15/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/RedactionRevealHeadline.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Single above-fold primary-anchor with redaction bar-wipe H1, live audit ticker, and 10% Verdigris Teal primary CTA.",
+      "selection_reason": "Redaction-bar wipe visually embodies forensic declassification and privacy redaction on Warm Parchment.",
+      "searched_categories": [
+        "hero-header",
+        "text-animations"
+      ],
+      "candidates": [
+        {
+          "component_id": "animmaster-text-animations-15",
+          "reason": "Selected primary redaction-bar H1 reveal."
+        },
+        {
+          "component_id": "animmaster-hero-animations-24",
+          "reason": "Portrait photo grid does not fit text/CSV evidence synthesis.",
+          "comparison": {
+            "visual_suitability": "low",
+            "design_value": "medium",
+            "implementation_effort": "high",
+            "performance": "medium",
+            "usability": "medium",
+            "alternative_surface_or_mitigation": "Used archival file folders in r-source-folders instead."
+          }
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "rb-text-type",
+          "library": "react-bits",
+          "readiness": "adaptable",
+          "canonical_source": ".office-factory/design-system/react-bits/components/text-type/source/TextType/TextType.tsx",
+          "role_in_fusion": "Live verification prompt ticker below hero H1.",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-desktop.png",
+        "docs/qa/screenshots/squint-test-desktop.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-contour-ambient",
+      "screen": "chronicle-ledger",
+      "region_type": "backgrounds",
+      "experience_role": "visual-signature",
+      "component_id": "animmaster-background-animations-5",
+      "library": "animmaster",
+      "readiness": "port-on-use",
+      "canonical_source": ".office-factory/design-system/component-libraries/animmaster/design-components/animmaster-background-animations-5/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/ArchivalContourCanvas.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "completed",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Whisper-quiet Canvas 2D topographic contour hairlines behind the Chronicle Ledger.",
+      "selection_reason": "Adds organic grounded-craft depth in recessed Olive Moss/Sand without competing with Espresso Ink text.",
+      "searched_categories": [
+        "backgrounds",
+        "background-animations"
+      ],
+      "candidates": [
+        {
+          "component_id": "animmaster-background-animations-5",
+          "reason": "Selected low-contrast Canvas 2D contour lines."
+        },
+        {
+          "component_id": "rb-web-threads",
+          "reason": "Dark futuristic OGL glow clashes with Warm Parchment editorial paper.",
+          "comparison": {
+            "visual_suitability": "low",
+            "design_value": "medium",
+            "implementation_effort": "medium",
+            "performance": "high",
+            "usability": "low",
+            "alternative_surface_or_mitigation": "Use recessed 2D contour hairlines at 14% opacity."
+          }
+        }
+      ],
+      "fused_components": [],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-desktop.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-source-folders",
+      "screen": "chronicle-ledger",
+      "region_type": "grids",
+      "experience_role": "visual-signature",
+      "component_id": "animmaster-hover-effects-20",
+      "library": "animmaster",
+      "readiness": "port-on-use",
+      "canonical_source": ".office-factory/design-system/component-libraries/animmaster/design-components/animmaster-hover-effects-20/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/ArchivalFolderGrid.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "completed",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Stepped physical archival file folders for Journals, Calendars, Activity CSVs, Project Logs, and Retrospectives.",
+      "selection_reason": "Tactile beveled folders lift and fan cited evidence slips, making scattered records immediately scannable.",
+      "searched_categories": [
+        "grids",
+        "hover-effects",
+        "navigation"
+      ],
+      "candidates": [
+        {
+          "component_id": "animmaster-hover-effects-20",
+          "reason": "Selected stepped beveled file-folder grid."
+        },
+        {
+          "component_id": "animmaster-3d-animation-17",
+          "reason": "Heavy Three.js GLTF staging conflicts with parchment data legibility.",
+          "comparison": {
+            "visual_suitability": "low",
+            "design_value": "medium",
+            "implementation_effort": "high",
+            "performance": "high",
+            "usability": "low",
+            "alternative_surface_or_mitigation": "Stepped 2D/GSAP file folders keep citations crisp."
+          }
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "vui-verse-cards",
+          "library": "vengeance-ui",
+          "readiness": "adaptable",
+          "canonical_source": ".office-factory/design-system/component-libraries/vengeance-ui/design-components/vui-verse-cards/source",
+          "role_in_fusion": "Click-to-inspect fanned citation slip deck.",
+          "implementation_path": "frontend/src/components/ported/ArchivalFolderGrid.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-error.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-coverage-heatmap",
+      "screen": "chronicle-ledger",
+      "region_type": "charts",
+      "experience_role": "supporting-visual",
+      "component_id": "bklit-heatmap-chart",
+      "library": "bklit-ui",
+      "readiness": "ready",
+      "canonical_source": ".office-factory/design-system/component-libraries/bklit-ui/components/heatmap-chart/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/ArchivalCharts.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "12-month Evidence Cadence & Coverage Gap Strip highlighting covered months, missing months, and private flags.",
+      "selection_reason": "Directly satisfies R4 coverage transparency with Option 1 semantic fills.",
+      "searched_categories": [
+        "charts",
+        "chart"
+      ],
+      "candidates": [
+        {
+          "component_id": "bklit-heatmap-chart",
+          "reason": "Selected 12-month evidence cadence heatmap."
+        }
+      ],
+      "fused_components": [],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-desktop.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-intake-states",
+      "screen": "chronicle-ledger",
+      "region_type": "loaders",
+      "experience_role": "supporting-visual",
+      "component_id": "uiverse-grumpy-turtle-41",
+      "library": "uiverse",
+      "readiness": "port-on-use",
+      "canonical_source": ".office-factory/design-system/component-libraries/uiverse/design-components/uiverse-grumpy-turtle-41/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "completed",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Designed synthesis loading and 3-step ingestion/deduplication state indicator.",
+      "selection_reason": "Provides calm, intentional loading and multi-step progress states during parsing and synthesis.",
+      "searched_categories": [
+        "loaders",
+        "step-flows"
+      ],
+      "candidates": [
+        {
+          "component_id": "uiverse-grumpy-turtle-41",
+          "reason": "Selected tactile dot-pulse loader."
+        },
+        {
+          "component_id": "uiverse-spotty-newt-52",
+          "reason": "Playful superhero flight illustration mismatches archival tone.",
+          "comparison": {
+            "visual_suitability": "low",
+            "design_value": "low",
+            "implementation_effort": "low",
+            "performance": "low",
+            "usability": "medium",
+            "alternative_surface_or_mitigation": "Use restrained Olive/Teal dot indicator + rb-stepper."
+          }
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "rb-stepper",
+          "library": "react-bits",
+          "readiness": "ready",
+          "canonical_source": ".office-factory/design-system/react-bits/components/stepper/Stepper.tsx",
+          "role_in_fusion": "3-step Record Ingestion -> Deduplication -> Coverage Verification flow.",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-loading.png",
+        "docs/qa/screenshots/chronicle-ledger-empty.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-intake-forms",
+      "screen": "chronicle-ledger",
+      "region_type": "forms",
+      "experience_role": "functional",
+      "component_id": null,
+      "library": null,
+      "readiness": null,
+      "fallback_kind": "custom",
+      "fallback_reason": "Calm, zero-motion semantic HTML/Tailwind form for file upload, pasted notes, duplicate resolution, and multi-year filtering.",
+      "implementation_status": "fallback",
+      "implementation_path": "frontend/src/screens/ChronicleLedgerScreen.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": false,
+      "purpose": "Ingest notes/files, resolve duplicates, toggle privacy, and configure review year/scope.",
+      "selection_reason": "Dense form inputs require calm, high-contrast legibility without decorative motion.",
+      "searched_categories": [
+        "forms"
+      ],
+      "candidates": [],
+      "fused_components": [],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/chronicle-ledger-loading.png"
+      ]
+    },
+    {
+      "region_id": "r-findings-header",
+      "screen": "evidence-and-plan",
+      "region_type": "text-effects",
+      "experience_role": "visual-signature",
+      "component_id": "animmaster-text-animations-17",
+      "library": "animmaster",
+      "readiness": "adaptable",
+      "canonical_source": ".office-factory/design-system/component-libraries/animmaster/text-animations/text-animations-17/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Single above-fold primary-anchor for Act II with masked editorial line-rise and live revision propagation ribbon.",
+      "selection_reason": "Crisp masked line-rise frames Act II findings with clear typographic hierarchy.",
+      "searched_categories": [
+        "text-effects",
+        "text-animations"
+      ],
+      "candidates": [
+        {
+          "component_id": "animmaster-text-animations-17",
+          "reason": "Selected masked line-rise chapter header."
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "rb-text-loop",
+          "library": "react-bits",
+          "readiness": "ready",
+          "canonical_source": ".office-factory/design-system/react-bits/components/text-loop/TextLoop.tsx",
+          "role_in_fusion": "Editorial revision-provenance ribbon below Act II header.",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/evidence-and-plan-desktop.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-evidence-timeline",
+      "screen": "evidence-and-plan",
+      "region_type": "charts",
+      "experience_role": "visual-signature",
+      "component_id": "bklit-composed-chart",
+      "library": "bklit-ui",
+      "readiness": "ready",
+      "canonical_source": ".office-factory/design-system/component-libraries/bklit-ui/components/composed-chart/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/ArchivalCharts.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Reversible Evidence Timeline (Test A monthly vs working-day rate; Test B retro sentiment vs immutable approval latency) + blooming Revision Control Card.",
+      "selection_reason": "Layered bars, hatched leave bands, and sentiment curves prove revisions visually without altering raw monthly totals.",
+      "searched_categories": [
+        "charts",
+        "navigation-menus"
+      ],
+      "candidates": [
+        {
+          "component_id": "bklit-composed-chart",
+          "reason": "Selected multi-layer composed timeline chart."
+        },
+        {
+          "component_id": "animmaster-sliders-23",
+          "reason": "Circular photo ring obscures chronological month-to-month numeric comparison.",
+          "comparison": {
+            "visual_suitability": "low",
+            "design_value": "medium",
+            "implementation_effort": "high",
+            "performance": "medium",
+            "usability": "low",
+            "alternative_surface_or_mitigation": "Replaced with linear Bklit composed timeline + blooming corner control pill."
+          }
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "animmaster-navigation-menus-02",
+          "library": "animmaster",
+          "readiness": "port-on-use",
+          "canonical_source": ".office-factory/design-system/component-libraries/animmaster/navigation-menus/navigation-menus-02/source",
+          "role_in_fusion": "Blooming top-right Revision & Leave-Day Control Card.",
+          "implementation_path": "frontend/src/components/ported/RevisionControlPill.tsx",
+          "port_status": "completed",
+          "theme_status": "adapted"
+        },
+        {
+          "component_id": "bklit-profit-loss-line",
+          "library": "bklit-ui",
+          "readiness": "adaptable",
+          "canonical_source": ".office-factory/design-system/component-libraries/bklit-ui/design-components/bklit-profit-loss-line/source",
+          "role_in_fusion": "Zero-baseline sentiment divergence curve for Test B.",
+          "implementation_path": "frontend/src/components/ported/ArchivalCharts.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        },
+        {
+          "component_id": "rb-counter",
+          "library": "react-bits",
+          "readiness": "ready",
+          "canonical_source": ".office-factory/design-system/react-bits/components/counter/Counter.tsx",
+          "role_in_fusion": "Rolling numeric rate readout (20->10 monthly vs 1.0/day).",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/evidence-and-plan-desktop.png",
+        "docs/qa/screenshots/evidence-and-plan-revised.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-findings-bento",
+      "screen": "evidence-and-plan",
+      "region_type": "cards",
+      "experience_role": "visual-signature",
+      "component_id": "rb-refine-frame",
+      "library": "react-bits",
+      "readiness": "adaptable",
+      "canonical_source": ".office-factory/design-system/react-bits/components/refine-frame/source/RefineFrame/RefineFrame.tsx",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Patterns, Turning Points, Blind Spots & Conflicts ledger with live refining->complete shimmer and expandable citations.",
+      "selection_reason": "Visually communicates when a user correction recalculates affected findings while keeping unrelated findings calm.",
+      "searched_categories": [
+        "cards",
+        "accordions",
+        "charts"
+      ],
+      "candidates": [
+        {
+          "component_id": "rb-refine-frame",
+          "reason": "Selected state-aware refinement frame for finding cards."
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "bklit-ring-chart",
+          "library": "bklit-ui",
+          "readiness": "ready",
+          "canonical_source": ".office-factory/design-system/component-libraries/bklit-ui/components/ring-chart/source",
+          "role_in_fusion": "Embedded proportional verification & rate ring inside finding cards.",
+          "implementation_path": "frontend/src/components/ported/ArchivalCharts.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        },
+        {
+          "component_id": "vui-faq-accordion",
+          "library": "vengeance-ui",
+          "readiness": "adaptable",
+          "canonical_source": ".office-factory/design-system/component-libraries/vengeance-ui/components/faq-accordion/source",
+          "role_in_fusion": "Expandable traceable source citations & conflicting evidence drawer.",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/evidence-and-plan-revised.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-qa-revision-lab",
+      "screen": "evidence-and-plan",
+      "region_type": "status-displays",
+      "experience_role": "visual-signature",
+      "component_id": "rb-thought-line",
+      "library": "react-bits",
+      "readiness": "adaptable",
+      "canonical_source": ".office-factory/design-system/react-bits/components/thought-line/source/ThoughtLine/ThoughtLine.tsx",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Contextual Q&A, Dispute/Context editor, tactile leave-day CodeSlots, causal propagation trace, and wet-ink takeaway settle.",
+      "selection_reason": "Makes AI reasoning, user context separation, and downstream propagation transparent and verifiable.",
+      "searched_categories": [
+        "status-displays",
+        "text-effects"
+      ],
+      "candidates": [
+        {
+          "component_id": "rb-thought-line",
+          "reason": "Selected causal propagation reasoning trace."
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "rb-code-slots",
+          "library": "react-bits",
+          "readiness": "adaptable",
+          "canonical_source": ".office-factory/design-system/react-bits/components/code-slots/source/CodeSlots/CodeSlots.tsx",
+          "role_in_fusion": "Tactile numeric leave-day adjustment slots.",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        },
+        {
+          "component_id": "vui-gooey-text-reveal",
+          "library": "vengeance-ui",
+          "readiness": "ready",
+          "canonical_source": ".office-factory/design-system/component-libraries/vengeance-ui/components/gooey-text-reveal/source",
+          "role_in_fusion": "Wet-ink settle for revised finding & lesson takeaways.",
+          "implementation_path": "frontend/src/components/ported/FindingsMotionKit.tsx",
+          "port_status": "adapted",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/evidence-and-plan-revised.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-plan-measures",
+      "screen": "evidence-and-plan",
+      "region_type": "progress",
+      "experience_role": "supporting-visual",
+      "component_id": "bklit-gauge-chart",
+      "library": "bklit-ui",
+      "readiness": "adaptable",
+      "canonical_source": ".office-factory/design-system/component-libraries/bklit-ui/design-components/bklit-gauge-chart/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/ArchivalCharts.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Editable Next-Year Plan actions with observable progress gauges, target/reconsider dates, and team owner fields.",
+      "selection_reason": "Notched Option 1 gauge tracks ground each next-year action in measurable progress.",
+      "searched_categories": [
+        "progress",
+        "charts"
+      ],
+      "candidates": [
+        {
+          "component_id": "bklit-gauge-chart",
+          "reason": "Selected notched plan-readiness gauge."
+        }
+      ],
+      "fused_components": [],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/evidence-and-plan-revised.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-vault-shutter-hero",
+      "screen": "privacy-story-vault",
+      "region_type": "section-transitions",
+      "experience_role": "visual-signature",
+      "component_id": "animmaster-hero-animations-13",
+      "library": "animmaster",
+      "readiness": "port-on-use",
+      "canonical_source": ".office-factory/design-system/component-libraries/animmaster/design-components/animmaster-hero-animations-13/source",
+      "implementation_status": "verified",
+      "implementation_path": "frontend/src/components/ported/PrivacyRedactionVaultStage.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "completed",
+      "theme_status": "adapted",
+      "animated": true,
+      "purpose": "Reverse-out Warm Charcoal Privacy Vault with polygon shutter redaction sweep and dual-rate private passage dissolve.",
+      "selection_reason": "Physically dramatizes privacy redaction while preserving verified public milestones (e.g. Nov launch) for export.",
+      "searched_categories": [
+        "section-transitions",
+        "hero-animations",
+        "text-animations"
+      ],
+      "candidates": [
+        {
+          "component_id": "animmaster-hero-animations-13",
+          "reason": "Selected polygon shutter redaction transition."
+        }
+      ],
+      "fused_components": [
+        {
+          "component_id": "animmaster-text-animations-07",
+          "library": "animmaster",
+          "readiness": "port-on-use",
+          "canonical_source": ".office-factory/design-system/component-libraries/animmaster/text-animations/text-animations-07/source",
+          "role_in_fusion": "Dual-rate character dissolve stripping private text into Sand ruled bars.",
+          "implementation_path": "frontend/src/components/ported/PrivacyRedactionVaultStage.tsx",
+          "port_status": "completed",
+          "theme_status": "adapted"
+        }
+      ],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/privacy-story-vault-desktop.png",
+        "docs/qa/screenshots/privacy-story-vault-redacted.png"
+      ],
+      "motion_qa_status": "passed",
+      "reduced_motion_status": "passed"
+    },
+    {
+      "region_id": "r-story-preview-modal",
+      "screen": "privacy-story-vault",
+      "region_type": "modals",
+      "experience_role": "functional",
+      "component_id": null,
+      "library": null,
+      "readiness": null,
+      "fallback_kind": "custom",
+      "fallback_reason": "Calm, zero-motion recipient-copy inspection modal and Markdown/HTML export confirmation.",
+      "implementation_status": "fallback",
+      "implementation_path": "frontend/src/screens/PrivacyStoryVaultScreen.tsx",
+      "application_entry": "frontend/src/main.tsx",
+      "port_status": "adapted",
+      "theme_status": "adapted",
+      "animated": false,
+      "purpose": "Inspect exact recipient shareable copy and download/copy approved Markdown or HTML.",
+      "selection_reason": "Recipient copy audit requires static, high-contrast inspection before explicit export.",
+      "searched_categories": [
+        "modals"
+      ],
+      "candidates": [],
+      "fused_components": [],
+      "qa_status": "passed",
+      "visual_evidence": [
+        "docs/qa/screenshots/privacy-story-vault-redacted.png"
+      ]
+    }
+  ],
+  "visual_ambition": "premium",
+  "visual_ambition_resolution": {
+    "source": "factory-default",
+    "reason": "Projects default to premium visual ambition with unconventional Design_components fusion and a unique project palette."
+  },
+  "project_profile": "creative-web"
+}

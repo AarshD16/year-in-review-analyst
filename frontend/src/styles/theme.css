@@ -1,0 +1,73 @@
+/* Project-Unique Psychological Theme, Geometry & 60-30-10 Color Palette
+ * Palette: Option 1: Psychological Anchor (Split-Complementary · sculpted-modern) (light mode)
+ * Shape Language: Sculpted Modern (0.875rem balanced tactile surfaces, subtle elevation)
+ * Emotion & Cognition: grounded-craft / intuitive-fast
+ * Tonal Register: Tones (+Gray) — Sophisticated Editorial Maturity
+ * 60% Dominant Canvas: #F2EAE4 / #E6DAD1 | 30% Secondary: #6B6B49 | 10% Focal CTA: #258185
+ */
+@plugin "daisyui/theme" {
+  name: "project-psychological-theme";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #F2EAE4;
+  --color-base-200: #E6DAD1;
+  --color-base-300: #D1C3B8;
+  --color-base-content: #1C1815;
+  --color-primary: #258185;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #6B6B49;
+  --color-secondary-content: #FAFAEB;
+  --color-accent: #365D8F;
+  --color-accent-content: #EBF9FA;
+  --color-neutral: #332F2B;
+  --color-neutral-content: #FAF2EB;
+  --color-info: #20537A;
+  --color-info-content: #EBF3FA;
+  --color-success: #227A51;
+  --color-success-content: #EBFAF3;
+  --color-warning: #8A5E13;
+  --color-warning-content: #FAF4EB;
+  --color-error: #85241D;
+  --color-error-content: #FAECEB;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+:root {
+  color-scheme: light;
+  --palette-60-dominant: #F2EAE4;
+  --palette-60-surface-alt: #E6DAD1;
+  --palette-30-secondary: #6B6B49;
+  --palette-10-focal-cta: #258185;
+  --palette-10-accent-alt: #365D8F;
+  --shape-radius-box: 0.875rem;
+  --shape-radius-field: 0.5rem;
+  --shape-radius-selector: 0.5rem;
+  --color-base-100: #F2EAE4;
+  --color-base-200: #E6DAD1;
+  --color-base-300: #D1C3B8;
+  --color-base-content: #1C1815;
+  --color-primary: #258185;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #6B6B49;
+  --color-secondary-content: #FAFAEB;
+  --color-accent: #365D8F;
+  --color-accent-content: #EBF9FA;
+  --color-neutral: #332F2B;
+  --color-neutral-content: #FAF2EB;
+  --color-info: #20537A;
+  --color-info-content: #EBF3FA;
+  --color-success: #227A51;
+  --color-success-content: #EBFAF3;
+  --color-warning: #8A5E13;
+  --color-warning-content: #FAF4EB;
+  --color-error: #85241D;
+  --color-error-content: #FAECEB;
+}

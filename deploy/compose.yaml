@@ -1,0 +1,54 @@
+# Local & Pre-Production Integrated Verification Stack (PostgreSQL 16 + Redis 7 + App)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-yira_db}
+      POSTGRES_USER: ${POSTGRES_USER:-yira_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yira_local_pg_pass_2025}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yira_user} -d ${POSTGRES_DB:-yira_db}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-yira_user}:${POSTGRES_PASSWORD:-yira_local_pg_pass_2025}@db:5432/${POSTGRES_DB:-yira_db}
+      REDIS_URL: redis://redis:6379/0
+      RUN_MIGRATIONS_ON_START: "true"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    volumes:
+      - media_data:/app/media
+
+volumes:
+  postgres_data:
+  redis_data:
+  media_data:
